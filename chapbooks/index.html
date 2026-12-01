@@ -59,6 +59,55 @@
     .cb-page1 .cb-text { grid-column: 1; }
     .cb-card { height: auto; }
   }
+
+  /* Small, calm index star beside the Chapbooks heading — a quiet hint, kept
+     deliberately subtle so it never competes with the essay. */
+  .cb-h2 { margin: 0 0 .2rem; }
+  .cb-index-trigger { font: inherit; color: inherit; background: none; border: 0; padding: 0;
+    cursor: pointer; display: inline-flex; align-items: center; gap: .4em; }
+  .cb-index-trigger .cb-ilabel { transition: color .15s ease; }
+  .cb-index-trigger:hover .cb-ilabel, .cb-index-trigger:focus-visible .cb-ilabel { color: var(--accent); }
+  .cb-star { position: relative; display: inline-block; width: .82em; height: .82em; flex: 0 0 auto; }
+  .cb-star .s { position: absolute; left: 50%; top: 50%; width: .82em; height: .82em; margin: -.41em 0 0 -.41em;
+    background: radial-gradient(circle at 50% 50%, #fff4d6 0%, #dcab55 58%, rgba(220,171,85,0) 100%);
+    clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
+    filter: drop-shadow(0 0 1.5px rgba(220,171,85,.5));
+    animation: cbTwinkle 3.8s ease-in-out infinite; transform-origin: 50% 50%; }
+  .cb-star .g { position: absolute; top: -10%; right: -8%; width: .34em; height: .34em;
+    background: radial-gradient(circle at 50% 50%, #fff 0%, #ffe8b0 50%, rgba(255,232,176,0) 78%);
+    clip-path: polygon(50% 0%, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0% 50%, 44% 44%);
+    opacity: 0; animation: cbGlint 3.8s ease-in-out infinite 1.3s; }
+  @keyframes cbTwinkle { 0%,100% { transform: scale(.72) rotate(0deg); opacity: .55; }
+    50% { transform: scale(1) rotate(90deg); opacity: .95; } }
+  @keyframes cbGlint { 0%,72%,100% { opacity: 0; transform: scale(0); }
+    86% { opacity: .8; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .cb-star .s, .cb-star .g { animation: none; opacity: .8; } }
+
+  /* Translucent "all chapbooks" popover — peek, then dismiss by clicking out / Esc. */
+  .cb-allidx { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center;
+    justify-content: center; padding: 1.2rem; background: rgba(24,19,15,.4);
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: cbFade .18s ease both; }
+  .cb-allidx[hidden] { display: none; }
+  @keyframes cbFade { from { opacity: 0; } to { opacity: 1; } }
+  .cb-allidx-panel { position: relative; max-width: 740px; width: 100%; max-height: 80vh; overflow: auto;
+    background: rgba(247,242,232,.85); backdrop-filter: blur(9px) saturate(1.1);
+    -webkit-backdrop-filter: blur(9px) saturate(1.1); border: 1px solid rgba(42,35,28,.18);
+    border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.3); padding: 1.1rem 1.4rem 1.2rem; }
+  .cb-allidx-panel h3 { margin: 0 0 .15rem; font-family: inherit; font-weight: normal; font-style: italic;
+    font-size: 1.25rem; color: var(--ink); }
+  .cb-allidx-sub { margin: 0 0 .7rem; font-family: var(--sans); font-size: .7rem; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--ink-soft); }
+  .cb-allidx-list { columns: 225px auto; column-gap: 1.6rem; }
+  .cb-allidx-list a { display: block; break-inside: avoid; padding: .18rem 0; color: var(--accent);
+    font-size: .98rem; line-height: 1.3; text-decoration: none; }
+  .cb-allidx-list a:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .cb-allidx-list a.is-coveronly { color: var(--ink-soft); }
+  .cb-allidx-list a.is-coveronly::after { content: " \00b7 cover only"; font-size: .72em; opacity: .8; }
+  .cb-allidx-close { position: absolute; top: .5rem; right: .6rem; width: 1.9rem; height: 1.9rem; border: 0;
+    border-radius: 50%; background: rgba(42,35,28,.08); color: var(--ink); font-size: 1.15rem; line-height: 1;
+    cursor: pointer; }
+  .cb-allidx-close:hover { background: rgba(42,35,28,.16); }
+  .cb-allidx-hint { margin: .85rem 0 0; font-family: var(--sans); font-size: .72rem; color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -84,7 +133,7 @@
   <!-- PAGE 1: the essay, with the first chapbooks beside and beneath it -->
   <section class="cb-page cb-page1" aria-label="Chapbooks, page 1">
     <div class="cb-text">
-      <h2>Chapbooks</h2>
+      <h2 class="cb-h2"><button type="button" class="cb-index-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="cbAllIndex"><span class="cb-ilabel">Chapbooks</span><span class="cb-star" aria-hidden="true"><span class="s"></span><span class="g"></span></span></button></h2>
       <h3 class="cb-title">The Last Chapman</h3>
       <div class="cb-essay">
         <p>A chapbook is a small, inexpensive booklet&mdash;usually under fifty pages, saddle-stitched or stapled at the spine, and bound tightly around a single theme or a connected run of poems. The name stretches back to the &ldquo;chapman,&rdquo; the old English word for the itinerant peddlers who carried woodcut-illustrated booklets in their packs, selling them door-to-door for pennies. Popular across Europe from the sixteenth to the eighteenth centuries, these pocket-sized prints democratized literacy, carrying everything from bawdy ballads and folklore to radical religious tracts. In the mid-twentieth century, this low-fidelity medium was revived by the American Beat poets. In the smoky, postwar air of San Francisco, the chapbook became the ultimate weapon against mainstream publishing houses&mdash;a way to get uncensored, counterculture writing into readers' hands quickly, cheaply, and with the ink practically still wet. This raw, DIY lineage is exactly how Bob distributed his own work. He published the way the Beats did, operating in that same fertile slipstream of North Beach and Berkeley, a world fueled by self-published mimeo-machine zines and politically charged verse.</p>
@@ -228,6 +277,16 @@
     <span class="cb-pageno">1 / 2</span>
     <button class="cb-turn" data-dir="next">More chapbooks &rarr;</button>
   </div>
+
+  <div class="cb-allidx" id="cbAllIndex" hidden>
+    <div class="cb-allidx-panel" role="dialog" aria-modal="true" aria-label="All chapbooks">
+      <button type="button" class="cb-allidx-close" aria-label="Close">&times;</button>
+      <h3>All chapbooks</h3>
+      <p class="cb-allidx-sub"><span class="cb-allidx-count"></span> &middot; tap a title to open it</p>
+      <nav class="cb-allidx-list"></nav>
+      <p class="cb-allidx-hint">Click anywhere outside this box, or press Esc, to close.</p>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -265,6 +324,37 @@
       window.location.href = thumb.getAttribute('href');
     });
   });
+})();
+
+// Star/heading opens a translucent "all chapbooks" popover — a peek you can dismiss.
+(function () {
+  var overlay = document.getElementById('cbAllIndex');
+  var trigger = document.querySelector('.cb-index-trigger');
+  if (!overlay || !trigger) return;
+  var list = overlay.querySelector('.cb-allidx-list');
+  var closeBtn = overlay.querySelector('.cb-allidx-close');
+  [].slice.call(document.querySelectorAll('.cb-card')).forEach(function (card) {
+    var h3 = card.querySelector('h3'); var thumb = card.querySelector('a.cb-thumb');
+    if (!h3 || !thumb) return;
+    var title = '';
+    [].forEach.call(h3.childNodes, function (n) { if (n.nodeType === 3) title += n.textContent; });
+    title = title.replace(/\s+/g, ' ').trim();
+    if (!title) return;
+    var a = document.createElement('a');
+    a.href = thumb.getAttribute('href');
+    a.textContent = title;
+    var badge = h3.querySelector('.badge');
+    if (badge && /cover only/i.test(badge.textContent)) a.className = 'is-coveronly';
+    list.appendChild(a);
+  });
+  var cnt = overlay.querySelector('.cb-allidx-count');
+  if (cnt) cnt.textContent = document.querySelectorAll('.cb-card').length + ' chapbooks';
+  function onKey(e) { if (e.key === 'Escape') closeIdx(); }
+  function openIdx() { overlay.hidden = false; trigger.setAttribute('aria-expanded', 'true'); document.addEventListener('keydown', onKey); }
+  function closeIdx() { overlay.hidden = true; trigger.setAttribute('aria-expanded', 'false'); document.removeEventListener('keydown', onKey); }
+  trigger.addEventListener('click', function () { overlay.hidden ? openIdx() : closeIdx(); });
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeIdx(); });
+  closeBtn.addEventListener('click', closeIdx);
 })();
 </script>
 
