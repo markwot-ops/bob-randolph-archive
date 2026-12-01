@@ -6,6 +6,8 @@
 <title>Chapbooks — Bob Randolph Archive</title>
 <link rel="stylesheet" href="../assets/css/app.css">
 <style>
+  @font-face { font-family: 'Cover Script'; font-display: swap;
+    src: url('../assets/fonts/PetitFormalScript-Regular.ttf') format('truetype'); }
   main.cb-main { max-width: 1140px; }
 
   /* Quick index: every chapbook at a glance, each a direct link to its reader.
@@ -42,14 +44,19 @@
   .cb-essay p { line-height: 1.65; margin: 0 0 1rem; }
 
   /* uniform slates */
-  .cb-card { display: flex; flex-direction: column; height: 410px; overflow: hidden; margin: 0; }
+  .cb-card { display: flex; flex-direction: column; height: 458px; overflow: hidden; margin: 0; }
   .cb-thumb { display: flex; justify-content: center; align-items: flex-start; height: 228px;
     margin: 0 0 .75rem; flex: 0 0 auto; }
   .cb-thumb img { height: 228px; width: auto; max-width: 100%; display: block;
     border: 1px solid rgba(0,0,0,.18); box-sizing: border-box; transition: transform .2s ease; }
   .cb-thumb:hover img, .cb-thumb:focus-visible img { transform: translateY(-4px); }
   .cb-card-text { min-width: 0; }
-  .cb-card-text h3 { margin: 0; font-size: .95rem; line-height: 1.22; }
+  .cb-card-text h3 { margin: 0; font-family: 'Cover Script', cursive; font-weight: normal;
+    font-size: 1.34rem; line-height: 1.1; letter-spacing: .01em; }
+  .cb-card-text h3 .badge { display: inline-block; vertical-align: middle;
+    font-family: var(--sans, system-ui, sans-serif); margin-top: .18rem; }
+  .cb-card-note { margin: .3rem 0 0; font-size: .78rem; line-height: 1.35;
+    color: var(--ink-soft); font-style: italic; }
   .cb-card-text p { margin: .45rem 0 0; font-size: .88rem; line-height: 1.4; }
 
   /* page-turn control */
@@ -233,8 +240,9 @@
     <div class="card cb-card">
       <a class="cb-thumb" href="poems-about-poetry/read.html" aria-label="Open Poems about Poetry"><img src="../assets/book/poems-front.jpg" alt="Cover of Poems about Poetry"></a>
       <div class="cb-card-text">
-    <h3>Poems about Poetry <span class="badge progress">scanned pages &middot; live</span></h3>
+    <h3>Poems about Poetry&#42; <span class="badge progress">scanned pages &middot; live</span></h3>
     <p>Bob on the trade itself &mdash; poets, thrift-store books, the power of poetry, and letters to Fran&ccedil;ois Villon.</p>
+    <p class="cb-card-note">&#42;Shown with its title page &mdash; the original cover is missing (torn off), to be swapped in when a copy turns up.</p>
     <p><a href="poems-about-poetry/read.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
