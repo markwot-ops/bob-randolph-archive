@@ -67,21 +67,30 @@
     cursor: pointer; display: inline-flex; align-items: center; gap: .4em; }
   .cb-index-trigger .cb-ilabel { transition: color .15s ease; }
   .cb-index-trigger:hover .cb-ilabel, .cb-index-trigger:focus-visible .cb-ilabel { color: var(--accent); }
-  .cb-star { position: relative; display: inline-block; width: .82em; height: .82em; flex: 0 0 auto; }
+  .cb-star { position: relative; display: inline-block; width: .95em; height: .95em; flex: 0 0 auto; }
+  /* soft pulsing halo of gold light — the luminosity, in subtle gold */
+  .cb-star .halo { position: absolute; left: 50%; top: 50%; width: .95em; height: .95em; margin: -.475em 0 0 -.475em;
+    border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(243,201,105,.7) 0%, rgba(220,171,85,.28) 42%, rgba(220,171,85,0) 72%);
+    animation: cbHalo 1.8s ease-in-out infinite; }
+  @keyframes cbHalo { 0%,100% { transform: scale(.5); opacity: .3; } 50% { transform: scale(1.1); opacity: .8; } }
+  /* the star: flares and turns, like the home page but gentler and gold */
   .cb-star .s { position: absolute; left: 50%; top: 50%; width: .82em; height: .82em; margin: -.41em 0 0 -.41em;
-    background: radial-gradient(circle at 50% 50%, #fff4d6 0%, #dcab55 58%, rgba(220,171,85,0) 100%);
+    background: radial-gradient(circle at 50% 50%, #fff6da 0%, #f0c873 50%, #dcab55 72%, rgba(220,171,85,0) 100%);
     clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
-    filter: drop-shadow(0 0 1.5px rgba(220,171,85,.5));
-    animation: cbTwinkle 3.8s ease-in-out infinite; transform-origin: 50% 50%; }
-  .cb-star .g { position: absolute; top: -10%; right: -8%; width: .34em; height: .34em;
+    filter: drop-shadow(0 0 2.5px rgba(243,201,105,.75)) drop-shadow(0 0 6px rgba(220,171,85,.4));
+    animation: cbFlare 1.7s ease-in-out infinite; transform-origin: 50% 50%; }
+  @keyframes cbFlare { 0% { transform: scale(.6) rotate(0deg); opacity: .65; }
+    50% { transform: scale(1.08) rotate(135deg); opacity: 1; }
+    100% { transform: scale(.6) rotate(360deg); opacity: .65; } }
+  .cb-star .g { position: absolute; top: -12%; right: -10%; width: .36em; height: .36em;
     background: radial-gradient(circle at 50% 50%, #fff 0%, #ffe8b0 50%, rgba(255,232,176,0) 78%);
     clip-path: polygon(50% 0%, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0% 50%, 44% 44%);
-    opacity: 0; animation: cbGlint 3.8s ease-in-out infinite 1.3s; }
-  @keyframes cbTwinkle { 0%,100% { transform: scale(.72) rotate(0deg); opacity: .55; }
-    50% { transform: scale(1) rotate(90deg); opacity: .95; } }
-  @keyframes cbGlint { 0%,72%,100% { opacity: 0; transform: scale(0); }
-    86% { opacity: .8; transform: scale(1); } }
-  @media (prefers-reduced-motion: reduce) { .cb-star .s, .cb-star .g { animation: none; opacity: .8; } }
+    opacity: 0; filter: drop-shadow(0 0 3px rgba(255,235,170,.8));
+    animation: cbGlint 2.4s ease-in-out infinite 1s; }
+  @keyframes cbGlint { 0%,70%,100% { opacity: 0; transform: scale(0) rotate(0deg); }
+    84% { opacity: .9; transform: scale(1) rotate(22deg); } }
+  @media (prefers-reduced-motion: reduce) { .cb-star .halo, .cb-star .s, .cb-star .g { animation: none; opacity: .8; } }
 
   /* Translucent "all chapbooks" popover — peek, then dismiss by clicking out / Esc. */
   .cb-allidx { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center;
@@ -133,7 +142,7 @@
   <!-- PAGE 1: the essay, with the first chapbooks beside and beneath it -->
   <section class="cb-page cb-page1" aria-label="Chapbooks, page 1">
     <div class="cb-text">
-      <h2 class="cb-h2"><button type="button" class="cb-index-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="cbAllIndex"><span class="cb-ilabel">Chapbooks</span><span class="cb-star" aria-hidden="true"><span class="s"></span><span class="g"></span></span></button></h2>
+      <h2 class="cb-h2"><button type="button" class="cb-index-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="cbAllIndex"><span class="cb-ilabel">Chapbooks</span><span class="cb-star" aria-hidden="true"><span class="halo"></span><span class="s"></span><span class="g"></span></span></button></h2>
       <h3 class="cb-title">The Last Chapman</h3>
       <div class="cb-essay">
         <p>A chapbook is a small, inexpensive booklet&mdash;usually under fifty pages, saddle-stitched or stapled at the spine, and bound tightly around a single theme or a connected run of poems. The name stretches back to the &ldquo;chapman,&rdquo; the old English word for the itinerant peddlers who carried woodcut-illustrated booklets in their packs, selling them door-to-door for pennies. Popular across Europe from the sixteenth to the eighteenth centuries, these pocket-sized prints democratized literacy, carrying everything from bawdy ballads and folklore to radical religious tracts. In the mid-twentieth century, this low-fidelity medium was revived by the American Beat poets. In the smoky, postwar air of San Francisco, the chapbook became the ultimate weapon against mainstream publishing houses&mdash;a way to get uncensored, counterculture writing into readers' hands quickly, cheaply, and with the ink practically still wet. This raw, DIY lineage is exactly how Bob distributed his own work. He published the way the Beats did, operating in that same fertile slipstream of North Beach and Berkeley, a world fueled by self-published mimeo-machine zines and politically charged verse.</p>
