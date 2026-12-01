@@ -26,27 +26,27 @@
 
   /* Quick index: every chapbook at a glance, each a direct link to its reader.
      Auto-built from the cards below, so it stays current as chapbooks are added. */
-  .cb-index { margin: 0 0 1.2rem; border: 1px solid rgba(42,35,28,.14);
-    background: var(--bg-alt); border-radius: 7px; padding: .4rem .85rem .5rem; }
-  .cb-index > summary { cursor: pointer; font-style: italic; font-size: .95rem;
-    color: var(--ink); list-style: none; padding: .1rem 0; user-select: none; }
+  .cb-index { margin: 0 0 .9rem; border: 1px solid rgba(42,35,28,.14);
+    background: var(--bg-alt); border-radius: 7px; padding: .28rem .65rem .32rem; }
+  .cb-index > summary { cursor: pointer; font-style: italic; font-size: .88rem;
+    color: var(--ink); list-style: none; padding: .04rem 0; user-select: none; }
   .cb-index > summary::-webkit-details-marker { display: none; }
   .cb-index > summary::before { content: "\25B8\00a0"; color: var(--accent-soft); }
   .cb-index[open] > summary::before { content: "\25BE\00a0"; }
-  .cb-index-count { color: var(--ink-soft); font-style: normal; font-size: .85rem; }
-  .cb-index-list { columns: 215px auto; column-gap: 1.5rem; padding: .4rem 0 .1rem; }
-  .cb-index-item { display: block; break-inside: avoid; padding: .07rem 0;
-    font-size: 1rem; line-height: 1.5; color: var(--accent); }
+  .cb-index-count { color: var(--ink-soft); font-style: normal; font-size: .78rem; }
+  .cb-index-list { columns: 185px auto; column-gap: 1.05rem; padding: .25rem 0 .05rem; }
+  .cb-index-item { display: block; break-inside: avoid; padding: .01rem 0;
+    font-size: .88rem; line-height: 1.24; color: var(--accent); }
   /* each title echoes the lettering on its own cover */
-  .cb-index-item.sf-serif  { font-family: 'Cormorant', Georgia, serif; font-size: 1.12rem; }
-  .cb-index-item.sf-ital   { font-family: 'CormorantItalic', Georgia, serif; font-style: italic; font-size: 1.14rem; }
-  .cb-index-item.sf-round  { font-family: 'Quicksand', system-ui, sans-serif; font-weight: 500; font-size: 1rem; }
-  .cb-index-item.sf-cuban  { font-family: 'Quicksand', system-ui, sans-serif; font-weight: 700; font-size: 1rem; }
-  .cb-index-item.sf-type   { font-family: 'SpecialElite', 'Courier New', monospace; font-size: .9rem; }
-  .cb-index-item.sf-pres   { font-family: 'PetitFormalScript', cursive; font-size: 1.28rem; line-height: 1.35; }
-  .cb-index-item.sf-black  { font-family: 'UnifrakturCook', 'Cormorant', serif; font-weight: 700; font-size: 1.2rem; }
-  .cb-index-item.sf-saving { font-family: 'Parisienne', cursive; font-size: 1.35rem; line-height: 1.3; }
-  .cb-index-item.sf-mother { font-family: 'DancingScript', cursive; font-weight: 600; font-size: 1.28rem; line-height: 1.3; }
+  .cb-index-item.sf-serif  { font-family: 'Cormorant', Georgia, serif; font-size: 1rem; }
+  .cb-index-item.sf-ital   { font-family: 'CormorantItalic', Georgia, serif; font-style: italic; font-size: 1.02rem; }
+  .cb-index-item.sf-round  { font-family: 'Quicksand', system-ui, sans-serif; font-weight: 500; font-size: .9rem; }
+  .cb-index-item.sf-cuban  { font-family: 'Quicksand', system-ui, sans-serif; font-weight: 700; font-size: .9rem; }
+  .cb-index-item.sf-type   { font-family: 'SpecialElite', 'Courier New', monospace; font-size: .8rem; }
+  .cb-index-item.sf-pres   { font-family: 'PetitFormalScript', cursive; font-size: 1.14rem; line-height: 1.12; }
+  .cb-index-item.sf-black  { font-family: 'UnifrakturCook', 'Cormorant', serif; font-weight: 700; font-size: 1.04rem; }
+  .cb-index-item.sf-saving { font-family: 'Parisienne', cursive; font-size: 1.18rem; line-height: 1.05; }
+  .cb-index-item.sf-mother { font-family: 'DancingScript', cursive; font-weight: 600; font-size: 1.14rem; line-height: 1.08; }
   .cb-index-item.is-coveronly { opacity: .7; }
   .cb-index-item.is-coveronly::after { content: " \00b7 cover only"; font-size: .62em;
     font-family: var(--sans, system-ui, sans-serif); font-style: normal; font-weight: 400;
@@ -70,7 +70,9 @@
   .cb-essay p { line-height: 1.65; margin: 0 0 1rem; }
 
   /* uniform slates */
-  .cb-card { display: flex; flex-direction: column; height: 392px; overflow: hidden; margin: 0; }
+  .cb-card { display: flex; flex-direction: column; height: auto; align-self: start;
+    margin: 0; cursor: pointer; }
+  .cb-card:hover { border-color: var(--accent-soft); }
   .cb-thumb { display: flex; justify-content: center; align-items: flex-start; height: 190px;
     margin: 0 0 .65rem; flex: 0 0 auto; }
   .cb-thumb img { height: 190px; width: auto; max-width: 100%; display: block;
@@ -123,10 +125,9 @@
 </header>
 <main class="cb-main">
 
-  <details class="cb-index" open>
-    <summary>All chapbooks <span class="cb-index-count" aria-hidden="true"></span></summary>
+  <div class="cb-index">
     <nav class="cb-index-list" aria-label="All chapbooks, direct links"></nav>
-  </details>
+  </div>
 
   <!-- PAGE 1: the essay, with the first chapbooks beside and beneath it -->
   <section class="cb-page cb-page1" aria-label="Chapbooks, page 1">
@@ -149,7 +150,6 @@
       <div class="cb-card-text">
     <h3>El Tecolote Blanco: A Bob Randolph Sampler <span class="badge progress">scanned pages &middot; live</span></h3>
     <p>The complete 120-page sampler, with Eldridge Cleaver&rsquo;s introduction.</p>
-    <p><a href="el-tecolote-blanco-sampler/read.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
     <div class="card cb-card">
@@ -157,7 +157,6 @@
       <div class="cb-card-text">
     <h3>Yokohama Rickshaw Boy <span class="badge progress">scanned pages &middot; live</span></h3>
     <p>&ldquo;A book about &lsquo;Sketches of Strangers.&rsquo;&rdquo; Mostly 1989&ndash;1991.</p>
-    <p><a href="yokohama-rickshaw-boy/index.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
     <div class="card cb-card">
@@ -165,7 +164,6 @@
       <div class="cb-card-text">
     <h3>El Tecolote Blanco: Space and Time Travel <span class="badge progress">scanned pages &middot; in progress</span></h3>
     <p>~50 poems, dedicated to Eldridge Cleaver; introduction by Rev. Tom Sanders.</p>
-    <p><a href="el-tecolote-blanco/read.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
     <div class="card cb-card">
@@ -173,7 +171,6 @@
       <div class="cb-card-text">
     <h3>Zumi the Cockatoo <span class="badge progress">scanned pages &middot; live</span></h3>
     <p>&ldquo;Book about nature.&rdquo; Opens with the title poem (January 1991).</p>
-    <p><a href="zumi-the-cockatoo/read.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
     <div class="card cb-card">
@@ -181,31 +178,6 @@
       <div class="cb-card-text">
     <h3>The World, as Seen Through the Eyes of Poet Bob Randolph <span class="badge progress">scanned pages &middot; live</span></h3>
     <p>November 1994. Bob&rsquo;s own numbered index of 110 poems, then the poems.</p>
-    <p><a href="the-world/read.html">Open this chapbook &rarr;</a></p>
-      </div>
-    </div>
-    <div class="card cb-card">
-      <a class="cb-thumb" href="best-and-most-representative/read.html" aria-label="Open the poetry Bob Randolph considers his best and most representative"><img src="../assets/book/best-cover-scan.jpg" alt="Cover of the poetry Bob Randolph considers his best and most representative"></a>
-      <div class="cb-card-text">
-    <h3>The Poetry Bob Randolph Considers His Best and Most Representative <span class="badge progress">scanned pages &middot; live</span></h3>
-    <p>&ldquo;The things he cares about the most.&rdquo; 134 pages, with its own contents.</p>
-    <p><a href="best-and-most-representative/read.html">Open this chapbook &rarr;</a></p>
-      </div>
-    </div>
-    <div class="card cb-card">
-      <a class="cb-thumb" href="the-3rd-planet/read.html" aria-label="Open The 3rd Planet from the Sun Is in Flames"><img src="../assets/book/cover-3rd-planet.jpg" alt="Cover of The 3rd Planet from the Sun Is in Flames, May 1999"></a>
-      <div class="cb-card-text">
-    <h3>The 3rd Planet from the Sun Is in Flames <span class="badge progress">scanned pages &middot; live</span></h3>
-    <p>&ldquo;Thoughts for the late 20th and early 21st centuries.&rdquo; May 1999.</p>
-    <p><a href="the-3rd-planet/read.html">Open this chapbook &rarr;</a></p>
-      </div>
-    </div>
-    <div class="card cb-card">
-      <a class="cb-thumb" href="the-suicidal-octopus/read.html" aria-label="Open The Suicidal Octopus"><img src="../assets/book/cover-suicidal-octopus.jpg" alt="Cover of The Suicidal Octopus"></a>
-      <div class="cb-card-text">
-    <h3>The Suicidal Octopus <span class="badge progress">scanned pages &middot; live</span></h3>
-    <p>&ldquo;For 5th book &mdash; on Capitalism and Imperialism.&rdquo; 140+ poems, cover to back cover.</p>
-    <p><a href="the-suicidal-octopus/read.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
   </section>
@@ -213,11 +185,31 @@
   <!-- PAGE 2: the rest of the chapbooks -->
   <section class="cb-page cb-page2" aria-label="Chapbooks, page 2" hidden>
     <div class="card cb-card">
+      <a class="cb-thumb" href="best-and-most-representative/read.html" aria-label="Open the poetry Bob Randolph considers his best and most representative"><img src="../assets/book/best-cover-scan.jpg" alt="Cover of the poetry Bob Randolph considers his best and most representative"></a>
+      <div class="cb-card-text">
+    <h3>The Poetry Bob Randolph Considers His Best and Most Representative <span class="badge progress">scanned pages &middot; live</span></h3>
+    <p>&ldquo;The things he cares about the most.&rdquo; 134 pages, with its own contents.</p>
+      </div>
+    </div>
+    <div class="card cb-card">
+      <a class="cb-thumb" href="the-3rd-planet/read.html" aria-label="Open The 3rd Planet from the Sun Is in Flames"><img src="../assets/book/cover-3rd-planet.jpg" alt="Cover of The 3rd Planet from the Sun Is in Flames, May 1999"></a>
+      <div class="cb-card-text">
+    <h3>The 3rd Planet from the Sun Is in Flames <span class="badge progress">scanned pages &middot; live</span></h3>
+    <p>&ldquo;Thoughts for the late 20th and early 21st centuries.&rdquo; May 1999.</p>
+      </div>
+    </div>
+    <div class="card cb-card">
+      <a class="cb-thumb" href="the-suicidal-octopus/read.html" aria-label="Open The Suicidal Octopus"><img src="../assets/book/cover-suicidal-octopus.jpg" alt="Cover of The Suicidal Octopus"></a>
+      <div class="cb-card-text">
+    <h3>The Suicidal Octopus <span class="badge progress">scanned pages &middot; live</span></h3>
+    <p>&ldquo;For 5th book &mdash; on Capitalism and Imperialism.&rdquo; 140+ poems, cover to back cover.</p>
+      </div>
+    </div>
+    <div class="card cb-card">
       <a class="cb-thumb" href="that-great-field-of-gravity-called-love/read.html" aria-label="Open That Great Field of Gravity Called Love"><img src="../assets/book/cover-love.jpg" alt="Cover of That Great Field of Gravity Called Love"></a>
       <div class="cb-card-text">
     <h3>That Great Field of Gravity Called Love <span class="badge progress">scanned pages &middot; live</span></h3>
     <p>Love poems in four seasons &mdash; Summer, Autumn, Winter, Spring. 89 poems, cover to back cover.</p>
-    <p><a href="that-great-field-of-gravity-called-love/read.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
     <div class="card cb-card">
@@ -225,7 +217,6 @@
       <div class="cb-card-text">
     <h3>Cuban Poems <span class="badge progress">scanned pages &middot; live</span></h3>
     <p>&ldquo;1994.&rdquo; Bob&rsquo;s second book of Cuban poems, many in English and Spanish side by side, cover to back cover.</p>
-    <p><a href="cuban-poems/read.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
     <div class="card cb-card">
@@ -233,7 +224,6 @@
       <div class="cb-card-text">
     <h3>An American Poet Invades England <span class="badge progress">scanned pages &middot; live</span></h3>
     <p>&ldquo;&hellip;but he does not mean any harm.&rdquo; An El Tecolote Blanco sampler with an introduction by Eldridge Cleaver, cover to back.</p>
-    <p><a href="an-american-poet-invades-england/read.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
     <div class="card cb-card">
@@ -241,7 +231,6 @@
       <div class="cb-card-text">
     <h3>Exploring Our Fears of Death <span class="badge progress">scanned pages &middot; live</span></h3>
     <p>&ldquo;Is there a hereafter? I don&rsquo;t think we really know.&rdquo; Now mounted cover to back cover.</p>
-    <p><a href="exploring-our-fears-of-death/read.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
     <div class="card cb-card">
@@ -249,7 +238,6 @@
       <div class="cb-card-text">
     <h3>The Epic of El Tecolote Blanco <span class="badge progress">scanned pages &middot; live</span></h3>
     <p>A group of eleven poems in Bob&rsquo;s own order &mdash; the Sioux and the wolves, Dorian America, Hiroshima, the Epic, and the Socialist &ldquo;Cooperative&rdquo; World.</p>
-    <p><a href="the-epic-of-el-tecolote-blanco/read.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
     <div class="card cb-card">
@@ -257,7 +245,6 @@
       <div class="cb-card-text">
     <h3>Poetry for the President <span class="badge progress">scanned pages &middot; live</span></h3>
     <p>Book 41 &mdash; a week&rsquo;s poems for the President, gathered by theme: Humor, Love, Music, Capitalism, The Older Years, Nature, and Sketches of Strangers.</p>
-    <p><a href="poetry-for-the-president/read.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
     <div class="card cb-card">
@@ -266,7 +253,6 @@
     <h3>Poems about Poetry&#42; <span class="badge progress">scanned pages &middot; live</span></h3>
     <p>Bob on the trade itself &mdash; poets, thrift-store books, the power of poetry, and letters to Fran&ccedil;ois Villon.</p>
     <p class="cb-card-note">&#42;Shown with its title page &mdash; the original cover is missing (torn off), to be swapped in when a copy turns up.</p>
-    <p><a href="poems-about-poetry/read.html">Open this chapbook &rarr;</a></p>
       </div>
     </div>
     <div class="card cb-card">
@@ -274,7 +260,6 @@
       <div class="cb-card-text">
     <h3>Saving Our Planet? <span class="badge planned">cover only</span></h3>
     <p>&ldquo;Let&rsquo;s start with the oak trees in Berkeley.&rdquo;</p>
-    <p><a href="saving-our-planet/read.html">View the cover &rarr;</a></p>
       </div>
     </div>
     <div class="card cb-card">
@@ -282,7 +267,6 @@
       <div class="cb-card-text">
     <h3>My Mother Never Did Have Dinner Ready on Time <span class="badge planned">cover only</span></h3>
     <p>A book on aging.</p>
-    <p><a href="my-mother-never-did-have-dinner-ready/read.html">View the cover &rarr;</a></p>
       </div>
     </div>
   </section>
@@ -321,6 +305,18 @@
   show(0);
 })();
 
+// The whole card opens its chapbook (the per-card link line was removed).
+(function () {
+  [].slice.call(document.querySelectorAll('.cb-card')).forEach(function (card) {
+    var thumb = card.querySelector('a.cb-thumb');
+    if (!thumb) return;
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;        // let real links work normally
+      window.location.href = thumb.getAttribute('href');
+    });
+  });
+})();
+
 // Build the "All chapbooks" quick index from every card on the page (both pages),
 // so it always reflects what's actually loaded.
 (function () {
@@ -337,6 +333,13 @@
     'pres-front': 'sf-pres', 'poems-front': 'sf-black',
     'cover-saving-our-planet': 'sf-saving', 'cover-my-mother': 'sf-mother'
   };
+  // hand-tuned display order so no two look-alike scripts sit next to each other
+  var ORDER = ['yokohama-cover-scan','cover-tecolote-sampler','world-cover-scan',
+    'best-cover-scan','zumi-cover-scan','tecolote-cover-scan','cover-3rd-planet',
+    'pres-front','cover-suicidal-octopus','cover-exploring-fears','cover-cuban',
+    'cover-love','poems-front','epic-tecolote-front','cover-saving-our-planet',
+    'cover-england','cover-my-mother'];
+  var byBase = {}, seen = [];
   var cards = [].slice.call(document.querySelectorAll('.cb-card'));
   cards.forEach(function (card) {
     var h3 = card.querySelector('h3');
@@ -346,21 +349,25 @@
     [].forEach.call(h3.childNodes, function (n) { if (n.nodeType === 3) title += n.textContent; });
     title = title.replace(/\s+/g, ' ').trim();
     if (!title) return;
-    var a = document.createElement('a');
-    a.className = 'cb-index-item';
     var img = thumb.querySelector('img');
-    if (img) {
-      var base = (img.getAttribute('src') || '').split('/').pop().replace(/\.[a-z]+$/i, '');
-      if (SF[base]) a.classList.add(SF[base]);
-    }
-    a.href = thumb.getAttribute('href');
-    a.textContent = title;
+    var base = img ? (img.getAttribute('src') || '').split('/').pop().replace(/\.[a-z]+$/i, '') : '';
     var badge = h3.querySelector('.badge');
-    if (badge && /cover only/i.test(badge.textContent)) a.classList.add('is-coveronly');
+    byBase[base] = { title: title, href: thumb.getAttribute('href'), sf: SF[base],
+      cover: !!(badge && /cover only/i.test(badge.textContent)) };
+    seen.push(base);
+  });
+  var seq = ORDER.filter(function (b) { return byBase[b]; });
+  seen.forEach(function (b) { if (seq.indexOf(b) < 0) seq.push(b); }); // any new chapbook falls in at the end
+  seq.forEach(function (b) {
+    var d = byBase[b];
+    var a = document.createElement('a');
+    a.className = 'cb-index-item' + (d.sf ? (' ' + d.sf) : '') + (d.cover ? ' is-coveronly' : '');
+    a.href = d.href;
+    a.textContent = d.title;
     list.appendChild(a);
   });
   var count = document.querySelector('.cb-index-count');
-  if (count) count.textContent = '(' + cards.length + ')';
+  if (count) count.textContent = '(' + seen.length + ')';
 })();
 </script>
 
