@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Epic of El Tecolote Blanco — Bob Randolph</title>
+<link rel="stylesheet" href="../../assets/book/reader.css"></head>
+<body><div id="book"></div>
+<script src="../../assets/book/layouts.js"></script>
+<script src="../../assets/book/reader.js"></script>
+<script>
+BookReader({
+  root: document.getElementById('book'),
+  layout: BookLayouts.flat, flat: true, spine: false,
+  sounds: ['swish-1.wav','swish-2.wav'],
+  base: '../../assets/book/',
+  front: 'epic-tecolote-front.jpg', back: 'epic-tecolote-back.jpg',
+  sheet: function(k){ return 'sheets/s' + ('00' + k).slice(-3) + '.jpg'; },
+  total: 98, leftStart: 1,
+  jump: [
+    ["Contents", 1],
+    ["I am writing for the Sioux and the wolves", 2],
+    ["The way it's 'posed to be", 6],
+    ["The Picture of Dorian America", 8],
+    ["A clothesline between galaxies", 18],
+    ["Hiroshima", 26],
+    ["The way I know noodles have almost no nutritional value", 29],
+    ["Ashes", 30],
+    ["My arms around the universe", 31],
+    ["The stains of power", 35],
+    ["The Epic of El Tecolote Blanco", 38],
+    ["30 feet", 42],
+    ["The Socialist \"Cooperative\" World", 45]
+  ],
+  homeHref: '../../index.html', backHref: '../index.html', backLabel: 'Chapbooks',
+  noArrows: true
+});
+</script></body></html>
