@@ -6,51 +6,7 @@
 <title>Chapbooks — Bob Randolph Archive</title>
 <link rel="stylesheet" href="../assets/css/app.css">
 <style>
-  @font-face { font-family: 'PetitFormalScript'; font-display: swap;
-    src: url('../assets/fonts/PetitFormalScript-Regular.ttf') format('truetype'); }
-  @font-face { font-family: 'Parisienne'; font-display: swap;
-    src: url('../assets/fonts/Parisienne-Regular.ttf') format('truetype'); }
-  @font-face { font-family: 'DancingScript'; font-display: swap; font-weight: 400 700;
-    src: url('../assets/fonts/DancingScript-VF.ttf') format('truetype'); }
-  @font-face { font-family: 'Cormorant'; font-display: swap; font-weight: 300 700;
-    src: url('../assets/fonts/Cormorant-VF.ttf') format('truetype'); }
-  @font-face { font-family: 'CormorantItalic'; font-display: swap; font-weight: 300 700;
-    src: url('../assets/fonts/Cormorant-Italic-VF.ttf') format('truetype'); }
-  @font-face { font-family: 'Quicksand'; font-display: swap; font-weight: 300 700;
-    src: url('../assets/fonts/Quicksand-VF.ttf') format('truetype'); }
-  @font-face { font-family: 'SpecialElite'; font-display: swap;
-    src: url('../assets/fonts/SpecialElite-Regular.ttf') format('truetype'); }
-  @font-face { font-family: 'UnifrakturCook'; font-display: swap; font-weight: 700;
-    src: url('../assets/fonts/UnifrakturCook-Bold.ttf') format('truetype'); }
   main.cb-main { max-width: 1140px; }
-
-  /* Quick index: every chapbook at a glance, each a direct link to its reader.
-     Auto-built from the cards below, so it stays current as chapbooks are added. */
-  .cb-index { margin: 0 0 .9rem; border: 1px solid rgba(42,35,28,.14);
-    background: var(--bg-alt); border-radius: 7px; padding: .28rem .65rem .32rem; }
-  .cb-index > summary { cursor: pointer; font-style: italic; font-size: .88rem;
-    color: var(--ink); list-style: none; padding: .04rem 0; user-select: none; }
-  .cb-index > summary::-webkit-details-marker { display: none; }
-  .cb-index > summary::before { content: "\25B8\00a0"; color: var(--accent-soft); }
-  .cb-index[open] > summary::before { content: "\25BE\00a0"; }
-  .cb-index-count { color: var(--ink-soft); font-style: normal; font-size: .78rem; }
-  .cb-index-list { columns: 185px auto; column-gap: 1.05rem; padding: .25rem 0 .05rem; }
-  .cb-index-item { display: block; break-inside: avoid; padding: .01rem 0;
-    font-size: .88rem; line-height: 1.24; color: var(--accent); }
-  /* each title echoes the lettering on its own cover */
-  .cb-index-item.sf-serif  { font-family: 'Cormorant', Georgia, serif; font-size: 1rem; }
-  .cb-index-item.sf-ital   { font-family: 'CormorantItalic', Georgia, serif; font-style: italic; font-size: 1.02rem; }
-  .cb-index-item.sf-round  { font-family: 'Quicksand', system-ui, sans-serif; font-weight: 500; font-size: .9rem; }
-  .cb-index-item.sf-cuban  { font-family: 'Quicksand', system-ui, sans-serif; font-weight: 700; font-size: .9rem; }
-  .cb-index-item.sf-type   { font-family: 'SpecialElite', 'Courier New', monospace; font-size: .8rem; }
-  .cb-index-item.sf-pres   { font-family: 'PetitFormalScript', cursive; font-size: 1.14rem; line-height: 1.12; }
-  .cb-index-item.sf-black  { font-family: 'UnifrakturCook', 'Cormorant', serif; font-weight: 700; font-size: 1.04rem; }
-  .cb-index-item.sf-saving { font-family: 'Parisienne', cursive; font-size: 1.18rem; line-height: 1.05; }
-  .cb-index-item.sf-mother { font-family: 'DancingScript', cursive; font-weight: 600; font-size: 1.14rem; line-height: 1.08; }
-  .cb-index-item.is-coveronly { opacity: .7; }
-  .cb-index-item.is-coveronly::after { content: " \00b7 cover only"; font-size: .62em;
-    font-family: var(--sans, system-ui, sans-serif); font-style: normal; font-weight: 400;
-    opacity: .8; vertical-align: middle; }
 
   /* The Chapbooks "shelf" turns like a book: page 1 is the essay with the first
      chapbooks beside and beneath it; the arrow turns the page to the rest. */
@@ -70,12 +26,12 @@
   .cb-essay p { line-height: 1.65; margin: 0 0 1rem; }
 
   /* uniform slates */
-  .cb-card { display: flex; flex-direction: column; height: auto; align-self: start;
+  .cb-card { display: flex; flex-direction: column; height: 410px; overflow: hidden;
     margin: 0; cursor: pointer; }
   .cb-card:hover { border-color: var(--accent-soft); }
-  .cb-thumb { display: flex; justify-content: center; align-items: flex-start; height: 190px;
-    margin: 0 0 .65rem; flex: 0 0 auto; }
-  .cb-thumb img { height: 190px; width: auto; max-width: 100%; display: block;
+  .cb-thumb { display: flex; justify-content: center; align-items: flex-start; height: 228px;
+    margin: 0 0 .75rem; flex: 0 0 auto; }
+  .cb-thumb img { height: 228px; width: auto; max-width: 100%; display: block;
     border: 1px solid rgba(0,0,0,.18); box-sizing: border-box; transition: transform .2s ease; }
   .cb-thumb:hover img, .cb-thumb:focus-visible img { transform: translateY(-4px); }
   .cb-card-text { min-width: 0; }
@@ -124,10 +80,6 @@
   </div>
 </header>
 <main class="cb-main">
-
-  <div class="cb-index">
-    <nav class="cb-index-list" aria-label="All chapbooks, direct links"></nav>
-  </div>
 
   <!-- PAGE 1: the essay, with the first chapbooks beside and beneath it -->
   <section class="cb-page cb-page1" aria-label="Chapbooks, page 1">
@@ -296,8 +248,6 @@
     if (prev) prev.hidden = cur === 0;
     if (next) next.hidden = cur === pages.length - 1;
     if (no) no.textContent = (cur + 1) + ' / ' + pages.length;
-    var idx = document.querySelector('.cb-index');
-    if (idx) idx.style.display = cur === 0 ? '' : 'none';
   }
   function turn(i) { show(i); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } }
   if (next) next.onclick = function () { turn(cur + 1); };
@@ -315,59 +265,6 @@
       window.location.href = thumb.getAttribute('href');
     });
   });
-})();
-
-// Build the "All chapbooks" quick index from every card on the page (both pages),
-// so it always reflects what's actually loaded.
-(function () {
-  var list = document.querySelector('.cb-index-list');
-  if (!list) return;
-  // each cover's lettering, matched to a web font so the index title echoes it
-  var SF = {
-    'cover-tecolote-sampler': 'sf-serif', 'yokohama-cover-scan': 'sf-ital',
-    'tecolote-cover-scan': 'sf-serif', 'zumi-cover-scan': 'sf-round',
-    'world-cover-scan': 'sf-type', 'best-cover-scan': 'sf-ital',
-    'cover-3rd-planet': 'sf-ital', 'cover-suicidal-octopus': 'sf-type',
-    'cover-love': 'sf-serif', 'cover-cuban': 'sf-cuban', 'cover-england': 'sf-type',
-    'cover-exploring-fears': 'sf-ital', 'epic-tecolote-front': 'sf-ital',
-    'pres-front': 'sf-pres', 'poems-front': 'sf-black',
-    'cover-saving-our-planet': 'sf-saving', 'cover-my-mother': 'sf-mother'
-  };
-  // hand-tuned display order so no two look-alike scripts sit next to each other
-  var ORDER = ['yokohama-cover-scan','cover-tecolote-sampler','world-cover-scan',
-    'best-cover-scan','zumi-cover-scan','tecolote-cover-scan','cover-3rd-planet',
-    'pres-front','cover-suicidal-octopus','cover-exploring-fears','cover-cuban',
-    'cover-love','poems-front','epic-tecolote-front','cover-saving-our-planet',
-    'cover-england','cover-my-mother'];
-  var byBase = {}, seen = [];
-  var cards = [].slice.call(document.querySelectorAll('.cb-card'));
-  cards.forEach(function (card) {
-    var h3 = card.querySelector('h3');
-    var thumb = card.querySelector('a.cb-thumb');
-    if (!h3 || !thumb) return;
-    var title = '';
-    [].forEach.call(h3.childNodes, function (n) { if (n.nodeType === 3) title += n.textContent; });
-    title = title.replace(/\s+/g, ' ').trim();
-    if (!title) return;
-    var img = thumb.querySelector('img');
-    var base = img ? (img.getAttribute('src') || '').split('/').pop().replace(/\.[a-z]+$/i, '') : '';
-    var badge = h3.querySelector('.badge');
-    byBase[base] = { title: title, href: thumb.getAttribute('href'), sf: SF[base],
-      cover: !!(badge && /cover only/i.test(badge.textContent)) };
-    seen.push(base);
-  });
-  var seq = ORDER.filter(function (b) { return byBase[b]; });
-  seen.forEach(function (b) { if (seq.indexOf(b) < 0) seq.push(b); }); // any new chapbook falls in at the end
-  seq.forEach(function (b) {
-    var d = byBase[b];
-    var a = document.createElement('a');
-    a.className = 'cb-index-item' + (d.sf ? (' ' + d.sf) : '') + (d.cover ? ' is-coveronly' : '');
-    a.href = d.href;
-    a.textContent = d.title;
-    list.appendChild(a);
-  });
-  var count = document.querySelector('.cb-index-count');
-  if (count) count.textContent = '(' + seen.length + ')';
 })();
 </script>
 
