@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poems about Poetry — Bob Randolph</title>
+<link rel="stylesheet" href="../../assets/book/reader.css"></head>
+<body><div id="book"></div>
+<script src="../../assets/book/layouts.js"></script>
+<script src="../../assets/book/reader.js"></script>
+<script>
+BookReader({
+  root: document.getElementById('book'),
+  layout: BookLayouts.flat, flat: true, spine: false,
+  sounds: ['swish-1.wav','swish-2.wav'],
+  base: '../../assets/book/',
+  front: 'poems-front.jpg',
+  sheet: function(k){ return 'sheets/s' + ('00' + k).slice(-3) + '.jpg'; },
+  total: 70, leftStart: 1,
+  jump: [
+    ["Acapoetry", 1],
+    ["Asshole City", 2],
+    ["Books in a thrift store", 3],
+    ["A burning page", 4],
+    ["A difference between men and women", 5],
+    ["Duck-side cafe", 6],
+    ["Dirty poet", 7],
+    ["François Villon and I", 10],
+    ["François and Robert", 11],
+    ["Getting published", 12],
+    ["Grammatical families", 15],
+    ["How poetry might change the world", 16],
+    ["I had an idea for a poem", 17],
+    ["A letter to François Villon", 18],
+    ["Like the wind", 21],
+    ["My legacy", 21],
+    ["A poetry-writing train", 23],
+    ["Poets are below and above", 23],
+    ["Poets are only maggots", 24],
+    ["Poets live on foreign soil", 24],
+    ["The power of poetry", 26],
+    ["Right now", 27],
+    ["Running a book store", 28],
+    ["The soft power of Melinda and Michael", 29],
+    ["Throw away my poetry in the compost", 30],
+    ["To convert my love to tenderness", 31],
+    ["Two essay poets", 32],
+    ["Two voices", 32],
+    ["Will I ever know?", 35]
+  ],
+  homeHref: '../../index.html', backHref: '../index.html', backLabel: 'Chapbooks',
+  noArrows: true
+});
+</script></body></html>

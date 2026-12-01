@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poetry for the President — Bob Randolph</title>
+<link rel="stylesheet" href="../../assets/book/reader.css"></head>
+<body><div id="book"></div>
+<script src="../../assets/book/layouts.js"></script>
+<script src="../../assets/book/reader.js"></script>
+<script>
+BookReader({
+  root: document.getElementById('book'),
+  layout: BookLayouts.flat, flat: true, spine: false,
+  sounds: ['swish-1.wav','swish-2.wav'],
+  base: '../../assets/book/',
+  front: 'pres-front.jpg', back: 'pres-back.jpg',
+  sheet: function(k){ return 'sheets/s' + ('00' + k).slice(-3) + '.jpg'; },
+  total: 70, leftStart: 1,
+  jump: [
+    ["A letter to the President", 1],
+    ["Humor", 2],
+    ["Pigeons in the springtime", 3],
+    ["The way I know noodles have almost no nutritional value", 4],
+    ["A lie is a lie", 5],
+    ["Love", 7],
+    ["One dream at dawn", 8],
+    ["Two Owls", 9],
+    ["The making of a marriage", 11],
+    ["Music", 12],
+    ["Peter Ilyich Tchaikovsky", 13],
+    ["Capitalism", 14],
+    ["The modern banker", 15],
+    ["We're living in an economy", 16],
+    ["The older years", 19],
+    ["Convalescent hospitals and rehabilitation centers", 20],
+    ["Pigeons", 21],
+    ["Nature", 22],
+    ["The cheetahs are losing their race for survival", 23],
+    ["Sketches of strangers", 27],
+    ["Black woman", 28],
+    ["After 500 years, a magic return to Spain", 31],
+    ["Only walking on that street", 34]
+  ],
+  homeHref: '../../index.html', backHref: '../index.html', backLabel: 'Chapbooks',
+  noArrows: true
+});
+</script></body></html>
