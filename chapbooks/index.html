@@ -62,33 +62,42 @@
 
   /* Small, calm index star beside the Chapbooks heading — a quiet hint, kept
      deliberately subtle so it never competes with the essay. */
-  .cb-h2 { margin: 0 0 .2rem; }
-  .cb-index-trigger { font: inherit; color: inherit; background: none; border: 0; padding: 0;
-    cursor: pointer; display: inline-flex; align-items: center; gap: .4em; }
-  .cb-index-trigger .cb-ilabel { transition: color .15s ease; }
-  .cb-index-trigger:hover .cb-ilabel, .cb-index-trigger:focus-visible .cb-ilabel { color: var(--accent); }
-  .cb-star { position: relative; display: inline-block; width: 1.05em; height: 1.05em; flex: 0 0 auto;
-    vertical-align: middle; }
-  /* pulsing halo of gold light — the luminosity (same recipe as the home-page star) */
-  .cb-star .halo { position: absolute; left: 50%; top: 50%; width: 1.05em; height: 1.05em; margin: -.525em 0 0 -.525em;
+  .cb-h2 { margin: 0 0 .3rem; }
+  /* The heading sits in a warm raised chip so it reads as a clickable trigger
+     and gives the white star something to shine against. */
+  .cb-index-trigger { font: inherit; cursor: pointer; color: #f7f0e1;
+    display: inline-flex; align-items: flex-start; gap: .05em;
+    padding: .08em .62em .14em; border-radius: 8px;
+    background: linear-gradient(180deg, #6f583f, #4a3826);
+    border: 1px solid rgba(0,0,0,.3);
+    box-shadow: 0 2px 5px rgba(42,35,28,.25), inset 0 1px 0 rgba(255,255,255,.14);
+    transition: background .15s ease, box-shadow .15s ease, transform .08s ease; }
+  .cb-index-trigger:hover, .cb-index-trigger:focus-visible {
+    background: linear-gradient(180deg, #7c6349, #52402c);
+    box-shadow: 0 3px 9px rgba(42,35,28,.32), inset 0 1px 0 rgba(255,255,255,.18); }
+  .cb-index-trigger:active { transform: translateY(1px); }
+  /* raised like a superscript asterisk, up-right of the final letter */
+  .cb-star { position: relative; display: inline-block; width: .62em; height: .62em; flex: 0 0 auto;
+    align-self: flex-start; transform: translateY(-.08em); }
+  .cb-star .halo { position: absolute; left: 50%; top: 50%; width: .62em; height: .62em; margin: -.31em 0 0 -.31em;
     border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle at 50% 50%, rgba(255,236,170,.9) 0%, rgba(243,201,105,.45) 35%, rgba(243,201,105,0) 70%);
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.95) 0%, rgba(255,241,205,.5) 38%, rgba(255,241,205,0) 72%);
     animation: cbHalo 1.5s ease-in-out infinite; }
-  @keyframes cbHalo { 0%,100% { transform: scale(.55); opacity: .4; } 50% { transform: scale(1.15); opacity: .95; } }
-  /* the star: spins fast and flares, bright gold */
-  .cb-star .s { position: absolute; left: 50%; top: 50%; width: .78em; height: .78em; margin: -.39em 0 0 -.39em;
-    background: radial-gradient(circle at 50% 50%, #fff 0%, #fff4cf 32%, #f3c969 62%, rgba(243,201,105,0) 100%);
+  @keyframes cbHalo { 0%,100% { transform: scale(.55); opacity: .45; } 50% { transform: scale(1.2); opacity: 1; } }
+  /* white star, spins and flares — pops against the dark chip */
+  .cb-star .s { position: absolute; left: 50%; top: 50%; width: .58em; height: .58em; margin: -.29em 0 0 -.29em;
+    background: radial-gradient(circle at 50% 50%, #ffffff 0%, #fffdf6 50%, rgba(255,253,246,0) 100%);
     clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
-    filter: drop-shadow(0 0 4px rgba(255,224,140,.95)) drop-shadow(0 0 9px rgba(243,201,105,.6));
+    filter: drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(255,236,170,.6));
     animation: cbFlare 1s linear infinite; transform-origin: 50% 50%; }
-  @keyframes cbFlare { 0% { transform: scale(.4) rotate(0deg); opacity: .6; }
-    45% { transform: scale(1.15) rotate(140deg); opacity: 1; }
-    70% { transform: scale(.6) rotate(240deg); opacity: .8; }
-    100% { transform: scale(.4) rotate(360deg); opacity: .6; } }
-  .cb-star .g { position: absolute; top: -6%; right: -4%; width: .42em; height: .42em;
-    background: radial-gradient(circle at 50% 50%, #fff 0%, #fff4cf 45%, rgba(255,244,207,0) 75%);
+  @keyframes cbFlare { 0% { transform: scale(.45) rotate(0deg); opacity: .7; }
+    45% { transform: scale(1.18) rotate(140deg); opacity: 1; }
+    70% { transform: scale(.65) rotate(240deg); opacity: .85; }
+    100% { transform: scale(.45) rotate(360deg); opacity: .7; } }
+  .cb-star .g { position: absolute; top: -8%; right: -6%; width: .3em; height: .3em;
+    background: radial-gradient(circle at 50% 50%, #fff 0%, #fffaf0 50%, rgba(255,250,240,0) 78%);
     clip-path: polygon(50% 0%, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0% 50%, 44% 44%);
-    opacity: 0; filter: drop-shadow(0 0 4px rgba(255,235,170,.9));
+    opacity: 0; filter: drop-shadow(0 0 3px rgba(255,255,255,.95));
     animation: cbGlint 1.1s ease-in-out infinite .3s; }
   @keyframes cbGlint { 0%,68%,100% { opacity: 0; transform: scale(0) rotate(0deg); }
     80% { opacity: 1; transform: scale(1) rotate(25deg); } }
