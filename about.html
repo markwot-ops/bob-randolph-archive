@@ -15,14 +15,14 @@
   @media (max-width: 820px) { .ab-split { grid-template-columns: 1fr; gap: 1.6rem; } .ab-text { order: -1; } .ab-photos { max-width: 420px; margin: 0 auto; } }
   /* calling card — sits at the bottom of the left column, in line with the end of the text;
      turns like a chapbook page (with the same swish audio) to reveal the poem on the back. */
-  .ab-photos { align-self: stretch; }
-  .cc-stack { margin-top: auto; }
-  .cc-starwrap { margin: 0 0 .6rem .15rem; line-height: 0; }
-  .cc-starbtn { display: inline-flex; align-items: center; justify-content: center; width: 1.55rem; height: 1.55rem;
-    border: 0; padding: 0; cursor: pointer; border-radius: 50%; font-size: 1.45rem; line-height: 0;
-    background: radial-gradient(circle at 50% 40%, #6f583f, #43301e); box-shadow: 0 2px 8px rgba(42,35,28,.42); }
-  .cc-starbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .cc-star { position: relative; display: inline-block; width: .62em; height: .62em; }
+  .ab-photos { position: relative; }
+  .cc-stack { position: absolute; left: 0; right: 0; top: 0; }
+  .cc-starbtn { position: absolute; top: 5px; right: 5px; z-index: 5; display: inline-flex;
+    align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border: 0; padding: 0;
+    cursor: pointer; background: none; font-size: 1.5rem; line-height: 0; border-radius: 50%; }
+  .cc-starbtn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .cc-star { position: relative; display: inline-block; width: .62em; height: .62em;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
   .cc-star .halo { position: absolute; left: 50%; top: 50%; width: .62em; height: .62em; margin: -.31em 0 0 -.31em;
     border-radius: 50%; pointer-events: none;
     background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.95) 0%, rgba(255,241,205,.5) 38%, rgba(255,241,205,0) 72%);
@@ -62,7 +62,7 @@
   @keyframes ccTurn { 0% { transform: rotateY(0); opacity: 1; } 72% { opacity: 1; } 100% { transform: rotateY(-158deg); opacity: 0; } }
   @keyframes ccClose { 0% { transform: rotateY(-158deg); opacity: 0; } 24% { opacity: 1; } 100% { transform: rotateY(0); opacity: 1; } }
   @keyframes ccCurl { 0% { opacity: 0; } 48% { opacity: 1; } 100% { opacity: 0; } }
-  @media (max-width: 820px) { .ab-photos { align-self: auto; } .cc-stack { margin-top: 1.6rem; } }
+  @media (max-width: 820px) { .ab-photos { position: static; } .cc-stack { position: static; margin-top: 1.6rem; } }
 </style>
 </head>
 <body>
@@ -91,15 +91,13 @@
       <img src="assets/img/photography/bob-photo-34.jpg" alt="Bob Randolph reading from a paper at a podium" loading="lazy">
       <img src="assets/img/photography/bob-photo-23.jpg" alt="Bob Randolph smiling at his desk beside a typewriter" loading="lazy">
       <img src="assets/img/photography/sproul-plaza.jpg" alt="Bob Randolph speaking into a microphone at an outdoor rally, papers in hand" loading="lazy">
-      <div class="cc-stack">
-        <p class="cc-starwrap">
-          <button type="button" class="cc-starbtn" id="ccStar" aria-controls="ccStage" aria-label="Turn Bob Randolph's calling card to read the poem on the back">
-            <span class="cc-star" aria-hidden="true"><span class="halo"></span><span class="s"></span><span class="g"></span></span>
-          </button>
-        </p>
+      <div class="cc-stack" id="ccStack">
         <div class="cc-stage" id="ccStage" role="button" tabindex="0" aria-pressed="false" aria-label="Bob Randolph's calling card. Activate to turn it over and read the poem on the back.">
           <div class="cc-poem"><img src="assets/book/calling-card-back.jpg" alt="The back of the card, a poem: 'I was drawn to the shore and I saw them, Six ducks, like gray winged beads on a thread, Racing at the water's edge, like one wild necklace In the silence at dawn.'"></div>
           <div class="cc-cover"><img src="assets/book/calling-card-front.jpg" alt="Front of Bob Randolph's calling card: his photo, 'Bob Randolph, revolutionary poet,' a Berkeley address and phone, and the lines 'Capitalism is like a suicidal octopus. Strangling itself with its own tentacles. Sucking blood and juices from its own arms.'"><span class="curl" aria-hidden="true"></span></div>
+          <button type="button" class="cc-starbtn" id="ccStar" aria-controls="ccStage" aria-label="Turn Bob Randolph's calling card to read the poem on the back">
+            <span class="cc-star" aria-hidden="true"><span class="halo"></span><span class="s"></span><span class="g"></span></span>
+          </button>
         </div>
       </div>
     </div>
@@ -178,7 +176,7 @@
     Larry died of pancreatic cancer. Bob read his poems at the show, and some of those readings are in the <a href="readings/index.html">Taped Live Readings</a>. Larry's
     artwork is on the cover of Bob's self-published 1991 book, <em>I AM WRITING OF HAND GRENADES,
     BUTTERFLIES AND KISSES</em>. Bob consciously supported both Larry and Harold Murphree in the last
-    months of their lives. Harold died unexpectedly, and his story is part of the book told on the
+    months of their lives. <span id="ccAnchor">Harold</span> died unexpectedly, and his story is part of the book told on the
     <a href="books/index.html">Books</a> page.
   </p>
   <h3 class="ab-sec">About this archive</h3>
@@ -215,6 +213,19 @@
   (function () {
     var stage = document.getElementById('ccStage'), star = document.getElementById('ccStar');
     if (!stage) return;
+    // align the card's top with the "Harold died unexpectedly" line in the right column
+    var stack = document.getElementById('ccStack'), anchor = document.getElementById('ccAnchor'),
+        photos = document.querySelector('.ab-photos');
+    function place() {
+      if (!stack || !anchor || !photos) return;
+      if (window.matchMedia('(max-width: 820px)').matches) { stack.style.top = ''; return; }
+      var top = Math.round(anchor.getBoundingClientRect().top - photos.getBoundingClientRect().top);
+      stack.style.top = Math.max(0, top) + 'px';
+    }
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('load', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     var cover = stage.querySelector('.cc-cover'), open = false, busy = false;
     var swish = ['assets/book/swish-1.wav', 'assets/book/swish-2.wav'].map(function (s) {
       var a = new Audio(s); a.preload = 'auto'; return a;
