@@ -236,6 +236,39 @@
   </figure>
 </section>
 
+<style>
+  .calling-card { background: var(--bg-alt); border-top: 1px solid rgba(42,35,28,.1);
+    padding: clamp(2.6rem,6vw,5rem) 1rem; }
+  .cc-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+  .cc-kicker { font-family: var(--sans); font-size: .72rem; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent-soft); margin: 0 0 .5rem; }
+  .cc-title { font-family: var(--serif); font-size: clamp(1.7rem,4vw,2.5rem); color: var(--accent);
+    margin: 0 0 .5rem; }
+  .cc-lede { font-family: var(--serif); font-size: 1.05rem; line-height: 1.6; color: var(--ink-soft);
+    max-width: 640px; margin: 0 auto 2.1rem; }
+  .cc-cards { display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: clamp(1.3rem,4vw,3rem); }
+  .cc-card { margin: 0; flex: 0 1 430px; transition: transform .18s ease, box-shadow .18s ease; }
+  .cc-card img { width: 100%; height: auto; display: block; border-radius: 7px;
+    box-shadow: 0 12px 32px rgba(42,35,28,.30); }
+  .cc-front { transform: rotate(-1.6deg); }
+  .cc-back { transform: rotate(1.6deg); }
+  .cc-card:hover { transform: rotate(0deg) scale(1.02); }
+  @media (max-width: 560px) { .cc-front, .cc-back { transform: none; } }
+</style>
+
+<section class="calling-card" aria-label="Bob Randolph's calling card">
+  <div class="cc-inner">
+    <p class="cc-kicker">He handed them out every day</p>
+    <h2 class="cc-title">His calling card</h2>
+    <p class="cc-lede">Bob kept a pocketful and gave one to nearly everyone he met &mdash; poets and strangers, the clerk, the person beside him on the bus. Front and back:</p>
+    <div class="cc-cards">
+      <figure class="cc-card cc-front"><img src="assets/book/calling-card-front.jpg" alt="Front of Bob Randolph's calling card: his photo, 'Bob Randolph, revolutionary poet,' a Berkeley address and phone, and the lines 'Capitalism is like a suicidal octopus. Strangling itself with its own tentacles. Sucking blood and juices from its own arms.'"></figure>
+      <figure class="cc-card cc-back"><img src="assets/book/calling-card-back.jpg" alt="Back of the card, a poem: 'I was drawn to the shore and I saw them, Six ducks, like gray winged beads on a thread, Racing at the water's edge, like one wild necklace In the silence at dawn.'"></figure>
+    </div>
+  </div>
+</section>
+
 <audio id="introAudio" preload="auto">
   <source src="assets/audio/sea-coast-intro.m4a" type="audio/mp4">
 </audio>

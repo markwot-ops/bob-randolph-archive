@@ -1,32 +1,37 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Saving Our Planet? \u2014 Bob Randolph</title>
-<link rel="stylesheet" href="../../assets/book/reader.css">
-</head>
-<body>
-<div id="book"></div>
+<title>Saving Our Planet? — Bob Randolph</title>
+<link rel="stylesheet" href="../../assets/book/reader.css"></head>
+<body><div id="book"></div>
 <script src="../../assets/book/layouts.js"></script>
 <script src="../../assets/book/reader.js"></script>
 <script>
 BookReader({
   root: document.getElementById('book'),
-  layout: BookLayouts.flat,
-  flat: true,
-  spine: false,
+  layout: BookLayouts.flat, flat: true, spine: false,
   sounds: ['swish-1.wav','swish-2.wav'],
   base: '../../assets/book/',
-  front: 'cover-saving-our-planet.jpg',                        /* cover photograph; interior pages to be added */
-  page: function(n){ return 'pages/p' + ('00' + n).slice(-3) + '.jpg'; },
-  total: -1,                              /* cover only for now: no interior pages yet */
-  leftStart: 0,
-  homeHref: '../../index.html',
-  backHref: '../index.html',
-  backLabel: 'Chapbooks',
+  front: 'sp-front.jpg',
+  sheet: function(k){ return 'sheets/s' + ('00' + k).slice(-3) + '.jpg'; },
+  total: 28, leftStart: 1,
+  jump: [
+    ["The last of the redwoods", 1],
+    ["The old growth redwoods", 2],
+    ["Two Oaks", 3],
+    ["A roar of german tanks from Auschwitz on the coast", 4],
+    ["Cedar and Bonita", 6],
+    ["The children tree", 7],
+    ["Tales to tell", 7],
+    ["The tree of Tenary", 8],
+    ["Manzanita", 8],
+    ["We are the weeds of the world", 9],
+    ["A beach beside a wild sea", 10],
+    ["The world will end when the last aborigine no longer has his dream time", 11],
+    ["I sit here by the stream", 13],
+    ["A Shoshone drum", 14]
+  ],
+  homeHref: '../../index.html', backHref: '../index.html', backLabel: 'Chapbooks',
   noArrows: true
 });
-</script>
-</body>
-</html>
+</script></body></html>
