@@ -17,50 +17,52 @@
      turns like a chapbook page (with the same swish audio) to reveal the poem on the back. */
   .ab-photos { position: relative; }
   .cc-stack { position: absolute; left: 0; right: 0; top: 0; }
-  .cc-starbtn { position: absolute; top: 5px; right: 5px; z-index: 5; display: inline-flex;
-    align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border: 0; padding: 0;
-    cursor: pointer; background: none; font-size: 1.5rem; line-height: 0; border-radius: 50%; }
+  /* same sparkle effect as the star on the home page, sized up for the card corner */
+  .cc-starbtn { position: absolute; top: 4px; right: 4px; z-index: 5; width: 2.1em; height: 2.1em;
+    font-size: 1.15rem; border: 0; padding: 0; cursor: pointer; background: none; line-height: 0; border-radius: 50%; }
   .cc-starbtn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .cc-star { position: relative; display: inline-block; width: .62em; height: .62em;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
-  .cc-star .halo { position: absolute; left: 50%; top: 50%; width: .62em; height: .62em; margin: -.31em 0 0 -.31em;
+  .cc-sparkle { position: relative; display: block; width: 2.1em; height: 2.1em;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+  .cc-sparkle .halo { position: absolute; left: 50%; top: 50%; width: 2.1em; height: 2.1em; margin: -1.05em 0 0 -1.05em;
     border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.95) 0%, rgba(255,241,205,.5) 38%, rgba(255,241,205,0) 72%);
-    animation: ccHalo 1.5s ease-in-out infinite; }
-  @keyframes ccHalo { 0%,100% { transform: scale(.55); opacity: .45; } 50% { transform: scale(1.2); opacity: 1; } }
-  .cc-star .s { position: absolute; left: 50%; top: 50%; width: .58em; height: .58em; margin: -.29em 0 0 -.29em;
-    background: radial-gradient(circle at 50% 50%, #ffffff 0%, #fffdf6 50%, rgba(255,253,246,0) 100%);
+    background: radial-gradient(circle at 50% 50%, rgba(255,236,170,.9) 0%, rgba(243,201,105,.45) 35%, rgba(243,201,105,0) 70%);
+    animation: ccHaloPulse 1.5s ease-in-out infinite; }
+  @keyframes ccHaloPulse { 0%,100% { transform: scale(.55); opacity: .35; } 50% { transform: scale(1.15); opacity: .95; } }
+  .cc-sparkle .spark { position: absolute;
+    background: radial-gradient(circle at 50% 50%, #fff 0%, #fff4cf 32%, #f3c969 62%, rgba(243,201,105,0) 100%);
     clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
-    filter: drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(255,236,170,.6));
-    animation: ccFlare 1s linear infinite; transform-origin: 50% 50%; }
-  @keyframes ccFlare { 0% { transform: scale(.45) rotate(0deg); opacity: .7; }
-    45% { transform: scale(1.18) rotate(140deg); opacity: 1; }
-    70% { transform: scale(.65) rotate(240deg); opacity: .85; }
-    100% { transform: scale(.45) rotate(360deg); opacity: .7; } }
-  .cc-star .g { position: absolute; top: -8%; right: -6%; width: .3em; height: .3em;
-    background: radial-gradient(circle at 50% 50%, #fff 0%, #fffaf0 50%, rgba(255,250,240,0) 78%);
+    filter: drop-shadow(0 0 5px rgba(255,224,140,.95)) drop-shadow(0 0 11px rgba(243,201,105,.6)); }
+  .cc-sparkle .spark-main { width: 1.5em; height: 1.5em; left: 50%; top: 50%; margin: -0.75em 0 0 -0.75em;
+    animation: ccSparkFlare .85s linear infinite; }
+  @keyframes ccSparkFlare { 0% { transform: scale(.35) rotate(0deg); opacity: .5; }
+    45% { transform: scale(1.25) rotate(140deg); opacity: 1; }
+    70% { transform: scale(.6) rotate(240deg); opacity: .75; }
+    100% { transform: scale(.35) rotate(360deg); opacity: .5; } }
+  .cc-sparkle .glint { position: absolute; width: .55em; height: .55em;
+    background: radial-gradient(circle at 50% 50%, #fff 0%, #fff4cf 45%, rgba(255,244,207,0) 75%);
     clip-path: polygon(50% 0%, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0% 50%, 44% 44%);
-    opacity: 0; filter: drop-shadow(0 0 3px rgba(255,255,255,.95));
-    animation: ccGlint 1.1s ease-in-out infinite .3s; }
-  @keyframes ccGlint { 0%,68%,100% { opacity: 0; transform: scale(0) rotate(0deg); }
-    80% { opacity: 1; transform: scale(1) rotate(25deg); } }
+    opacity: 0; transform: scale(0); filter: drop-shadow(0 0 4px rgba(255,235,170,.9)); }
+  .cc-sparkle .g1 { top: -6%; right: 0; animation: ccPop 1.2s ease-in-out infinite .1s; }
+  .cc-sparkle .g2 { bottom: -4%; left: -2%; animation: ccPop 1.0s ease-in-out infinite .5s; }
+  .cc-sparkle .g3 { top: 40%; right: -12%; width: .4em; height: .4em; animation: ccPop .8s ease-in-out infinite .32s; }
+  @keyframes ccPop { 0%,68%,100% { opacity: 0; transform: scale(0) rotate(0deg); } 80% { opacity: 1; transform: scale(1) rotate(25deg); } }
   /* the card itself: poem underneath, front cover turns away like a page */
   .cc-stage { position: relative; width: 100%; aspect-ratio: 1100 / 652; perspective: 1500px; cursor: pointer; }
   .cc-poem { position: absolute; inset: 0; border-radius: 4px; overflow: hidden; box-shadow: 0 10px 26px rgba(42,35,28,.32); }
   .cc-poem img { width: 100%; height: 100%; display: block; object-fit: cover; }
-  .cc-cover { position: absolute; inset: 0; transform-origin: left center; border-radius: 4px; overflow: hidden;
+  .cc-cover { position: absolute; inset: 0; transform-origin: center center; border-radius: 4px; overflow: hidden;
     box-shadow: 0 10px 26px rgba(42,35,28,.32); backface-visibility: hidden; will-change: transform, opacity; }
   .cc-cover img { width: 100%; height: 100%; display: block; object-fit: cover; }
   .cc-cover .curl { position: absolute; inset: 0; pointer-events: none; opacity: 0;
-    background: linear-gradient(90deg, rgba(0,0,0,0) 52%, rgba(0,0,0,.30) 100%); }
+    background: linear-gradient(0deg, rgba(0,0,0,0) 52%, rgba(0,0,0,.30) 100%); }
   .cc-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 6px; }
-  .cc-stage.open .cc-cover { transform: rotateY(-158deg); opacity: 0; }
-  .cc-stage.turning .cc-cover { animation: ccTurn .82s cubic-bezier(.45,.05,.3,1) forwards; }
-  .cc-stage.turning .cc-cover .curl { animation: ccCurl .82s ease forwards; }
-  .cc-stage.closing .cc-cover { animation: ccClose .82s cubic-bezier(.45,.05,.3,1) forwards; }
-  .cc-stage.closing .cc-cover .curl { animation: ccCurl .82s ease forwards; }
-  @keyframes ccTurn { 0% { transform: rotateY(0); opacity: 1; } 72% { opacity: 1; } 100% { transform: rotateY(-158deg); opacity: 0; } }
-  @keyframes ccClose { 0% { transform: rotateY(-158deg); opacity: 0; } 24% { opacity: 1; } 100% { transform: rotateY(0); opacity: 1; } }
+  .cc-stage.open .cc-cover { transform: rotateX(180deg); opacity: 0; }
+  .cc-stage.turning .cc-cover { animation: ccTurn .41s cubic-bezier(.45,.05,.3,1) forwards; }
+  .cc-stage.turning .cc-cover .curl { animation: ccCurl .41s ease forwards; }
+  .cc-stage.closing .cc-cover { animation: ccClose .41s cubic-bezier(.45,.05,.3,1) forwards; }
+  .cc-stage.closing .cc-cover .curl { animation: ccCurl .41s ease forwards; }
+  @keyframes ccTurn { 0% { transform: rotateX(0); opacity: 1; } 72% { opacity: 1; } 100% { transform: rotateX(180deg); opacity: 0; } }
+  @keyframes ccClose { 0% { transform: rotateX(180deg); opacity: 0; } 24% { opacity: 1; } 100% { transform: rotateX(0); opacity: 1; } }
   @keyframes ccCurl { 0% { opacity: 0; } 48% { opacity: 1; } 100% { opacity: 0; } }
   @media (max-width: 820px) { .ab-photos { position: static; } .cc-stack { position: static; margin-top: 1.6rem; } }
 </style>
@@ -96,7 +98,7 @@
           <div class="cc-poem"><img src="assets/book/calling-card-back.jpg" alt="The back of the card, a poem: 'I was drawn to the shore and I saw them, Six ducks, like gray winged beads on a thread, Racing at the water's edge, like one wild necklace In the silence at dawn.'"></div>
           <div class="cc-cover"><img src="assets/book/calling-card-front.jpg" alt="Front of Bob Randolph's calling card: his photo, 'Bob Randolph, revolutionary poet,' a Berkeley address and phone, and the lines 'Capitalism is like a suicidal octopus. Strangling itself with its own tentacles. Sucking blood and juices from its own arms.'"><span class="curl" aria-hidden="true"></span></div>
           <button type="button" class="cc-starbtn" id="ccStar" aria-controls="ccStage" aria-label="Turn Bob Randolph's calling card to read the poem on the back">
-            <span class="cc-star" aria-hidden="true"><span class="halo"></span><span class="s"></span><span class="g"></span></span>
+            <span class="cc-sparkle" aria-hidden="true"><span class="halo"></span><span class="spark spark-main"></span><span class="glint g1"></span><span class="glint g2"></span><span class="glint g3"></span></span>
           </button>
         </div>
       </div>
@@ -179,7 +181,7 @@
     months of their lives. <span id="ccAnchor">Harold</span> died unexpectedly, and his story is part of the book told on the
     <a href="books/index.html">Books</a> page.
   </p>
-  <h3 class="ab-sec">About this archive</h3>
+  <h3 class="ab-sec" id="ccSec">About this archive</h3>
   <p>
     This site is a permanent, freely accessible archive of Bob's body of work &mdash; his own words
     in his own hand where a page survives to show it. Every poem is transcribed to HTML for search and
@@ -213,13 +215,15 @@
   (function () {
     var stage = document.getElementById('ccStage'), star = document.getElementById('ccStar');
     if (!stage) return;
-    // align the card's top with the "Harold died unexpectedly" line in the right column
-    var stack = document.getElementById('ccStack'), anchor = document.getElementById('ccAnchor'),
-        photos = document.querySelector('.ab-photos');
+    // center the card vertically on the "About this archive" section in the right column
+    var stack = document.getElementById('ccStack'), sec = document.getElementById('ccSec'),
+        secEnd = document.querySelector('.placeholder-block'), photos = document.querySelector('.ab-photos');
     function place() {
-      if (!stack || !anchor || !photos) return;
+      if (!stack || !sec || !secEnd || !photos) return;
       if (window.matchMedia('(max-width: 820px)').matches) { stack.style.top = ''; return; }
-      var top = Math.round(anchor.getBoundingClientRect().top - photos.getBoundingClientRect().top);
+      var pTop = photos.getBoundingClientRect().top;
+      var secMid = (sec.getBoundingClientRect().top + secEnd.getBoundingClientRect().bottom) / 2;
+      var top = Math.round(secMid - pTop - stack.getBoundingClientRect().height / 2);
       stack.style.top = Math.max(0, top) + 'px';
     }
     place();
