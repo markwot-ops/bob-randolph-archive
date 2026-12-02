@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Part of Life Called Death — Bob Randolph</title>
+<link rel="stylesheet" href="../../assets/book/reader.css"></head>
+<body><div id="book"></div>
+<script src="../../assets/book/layouts.js"></script>
+<script src="../../assets/book/reader.js"></script>
+<script>
+BookReader({
+  root: document.getElementById('book'),
+  layout: BookLayouts.flat, flat: true, spine: false,
+  sounds: ['swish-1.wav','swish-2.wav'],
+  base: '../../assets/book/',
+  front: 'death-front.jpg',
+  sheet: function(k){ return 'sheets/s' + ('00' + k).slice(-3) + '.jpg'; },
+  total: 100, leftStart: 1,
+  jump: [
+    ["when it looks like I am really dying", 4],
+    ["as death approaches", 5],
+    ["ashes", 5],
+    ["letting go", 6],
+    ["dance reggae in my graveyard", 6],
+    ["death was a leftover", 7],
+    ["the greatest company of all", 8],
+    ["tony bascilio", 10],
+    ["I am not afraid of death", 11],
+    ["how we give ourselves away", 11],
+    ["my daughter Lori", 12],
+    ["my daughter Lori and the mental health system", 13],
+    ["oneness", 23],
+    ["when I am gone", 23],
+    ["when we have fears that we may cease to be", 27],
+    ["nothing is left but memories", 28],
+    ["I am becoming my words", 28],
+    ["You too will die some day", 30],
+    ["near death experiences", 30],
+    ["to tire of sex", 31],
+    ["Ton père est endormi", 31],
+    ["I am not going to die in the usual way", 32],
+    ["Our cat Persephone welcomed strangers", 33],
+    ["the Sundance in our midst", 34],
+    ["Shu-shu", 35],
+    ["that clarion voice", 36],
+    ["annie at the kitchen table", 36],
+    ["annie", 38],
+    ["the death of a matriarch", 39],
+    ["the continuity of life", 40],
+    ["a cool breeze in Washington Square", 41],
+    ["her other deaths", 41],
+    ["his last days", 42],
+    ["my continuing political activity", 44],
+    ["carousel", 45],
+    ["from beyond the grave", 47],
+    ["the older years", 48]
+  ],
+  homeHref: '../../index.html', backHref: '../index.html', backLabel: 'Chapbooks',
+  noArrows: true
+});
+</script></body></html>
