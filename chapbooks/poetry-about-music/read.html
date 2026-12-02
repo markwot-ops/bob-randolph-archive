@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poetry about Music and Other Arts of Living — Bob Randolph</title>
+<link rel="stylesheet" href="../../assets/book/reader.css"></head>
+<body><div id="book"></div>
+<script src="../../assets/book/layouts.js"></script>
+<script src="../../assets/book/reader.js"></script>
+<script>
+BookReader({
+  root: document.getElementById('book'),
+  layout: BookLayouts.flat, flat: true, spine: false,
+  sounds: ['swish-1.wav','swish-2.wav'],
+  base: '../../assets/book/',
+  front: 'music-front.jpg',
+  sheet: function(k){ return 'sheets/s' + ('00' + k).slice(-3) + '.jpg'; },
+  total: 66, leftStart: 1,
+  jump: [
+    ["The old violin", 4],
+    ["The grand piano", 5],
+    ["The old guitar", 6],
+    ["The intensity of this flamenco", 6],
+    ["Gods, pay attention to this bolero", 8],
+    ["Rachmaninoff's piano concerto in C minor", 11],
+    ["The Epic of El Tecolote Blanco", 12],
+    ["Yuri Pochtar", 14],
+    ["The tragic soul of Russia", 15],
+    ["Yuri must have six hands", 15],
+    ["Flamenco", 16],
+    ["Dance reggae in my graveyard", 16],
+    ["A Shoshone drum", 17],
+    ["Are you listening, Ludwig?", 18],
+    ["Robert Schumann", 18],
+    ["Some classical music", 19],
+    ["Some modern music is like a compactor on the loose", 19],
+    ["From the instrument's point of view", 20],
+    ["Impressions during rehearsal", 21],
+    ["The little boy trumpet player", 21],
+    ["The Mozart Demo Tape", 22],
+    ["Mozart's career", 23],
+    ["Maleness and femaleness", 23],
+    ["When we hug", 24],
+    ["You deprived me of flowers", 24],
+    ["The poet Icarus", 25],
+    ["Sometimes they're even better", 27],
+    ["Everybody's life", 27],
+    ["Young folks actin' goofy", 28],
+    ["A bureaucrat", 28],
+    ["Stealth bombers in the Oakland hills", 29],
+    ["The universe", 30],
+    ["Acupoetry", 30],
+    ["Poets live on foreign soil", 31],
+    ["The pelican and the seal", 32]
+  ],
+  homeHref: '../../index.html', backHref: '../index.html', backLabel: 'Chapbooks',
+  noArrows: true
+});
+</script></body></html>
