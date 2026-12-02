@@ -11,12 +11,12 @@
   /* The Chapbooks "shelf" turns like a book: page 1 is the essay with the first
      chapbooks beside and beneath it; the arrow turns the page to the rest. */
   .cb-page { animation: cbTurn .5s cubic-bezier(.2,.7,.2,1) both; }
-  .cb-page[hidden] { display: none; }
+  .cb-page[hidden] { display: none !important; }
   @keyframes cbTurn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 
   .cb-page1 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.7rem; }
   .cb-page1 .cb-text { grid-column: 2 / 4; grid-row: 1 / 3; align-self: start; }
-  .cb-page2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.7rem; }
+  .cb-page:not(.cb-page1) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.7rem; }
 
   .cb-text > h2 { margin: 0 0 .2rem; }
   .cb-title { font-family: inherit; font-weight: normal; font-style: italic; font-size: 1.4rem;
@@ -51,11 +51,11 @@
   .cb-pageno { font-family: var(--sans); font-size: .82rem; color: var(--ink-soft); letter-spacing: .08em; }
 
   @media (max-width: 900px) {
-    .cb-page1, .cb-page2 { grid-template-columns: repeat(2, 1fr); }
+    .cb-page { grid-template-columns: repeat(2, 1fr); }
     .cb-page1 .cb-text { grid-column: 1 / 3; grid-row: auto; }
   }
   @media (max-width: 560px) {
-    .cb-page1, .cb-page2 { grid-template-columns: 1fr; }
+    .cb-page { grid-template-columns: 1fr; }
     .cb-page1 .cb-text { grid-column: 1; }
     .cb-card { height: auto; }
   }
@@ -267,6 +267,10 @@
     <p>Book 41 &mdash; a week&rsquo;s poems for the President, gathered by theme: Humor, Love, Music, Capitalism, The Older Years, Nature, and Sketches of Strangers.</p>
       </div>
     </div>
+  </section>
+
+  <!-- PAGE 3: the next three rows -->
+  <section class="cb-page cb-page3" aria-label="Chapbooks, page 3" hidden>
     <div class="card cb-card">
       <a class="cb-thumb" href="poems-about-poetry/read.html" aria-label="Open Poems about Poetry"><img src="../assets/book/poems-front.jpg" alt="Cover of Poems about Poetry"></a>
       <div class="cb-card-text">
@@ -313,7 +317,7 @@
   </section>
 
   <div class="cb-pager">
-    <button class="cb-turn" data-dir="prev" hidden>&larr; First chapbooks</button>
+    <button class="cb-turn" data-dir="prev" hidden>&larr; Back</button>
     <span class="cb-pageno">1 / 2</span>
     <button class="cb-turn" data-dir="next">More chapbooks &rarr;</button>
   </div>
@@ -321,10 +325,9 @@
   <div class="cb-allidx" id="cbAllIndex" hidden>
     <div class="cb-allidx-panel" role="dialog" aria-modal="true" aria-label="All chapbooks">
       <button type="button" class="cb-allidx-close" aria-label="Close">&times;</button>
-      <h3>All chapbooks</h3>
-      <p class="cb-allidx-sub"><span class="cb-allidx-count"></span> &middot; tap a title to open it</p>
+      <h3>All chapbooks to read:</h3>
+      <p class="cb-allidx-sub"><span class="cb-allidx-count"></span> &middot; tap to open</p>
       <nav class="cb-allidx-list"></nav>
-      <p class="cb-allidx-hint">Click anywhere outside this box, or press Esc, to close.</p>
     </div>
   </div>
 </main>
