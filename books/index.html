@@ -13,6 +13,9 @@
     width:min(60rem,94vw); margin:0 auto; box-sizing:border-box;
     background:#fff; border:1px solid var(--rule); border-radius:6px;
     padding:2.2rem; box-shadow:0 16px 44px rgba(0,0,0,.09); }
+  .featured-book + .featured-book { margin-top:2.6rem; }
+  .books-intro{ text-align:center; max-width:46rem; margin:0 auto 2.2rem; }
+  .books-intro p{ color:var(--ink-soft); font-family:var(--sans); font-size:.95rem; }
   .featured-book .fb-cover { flex:0 0 auto; display:block; }
   .featured-book .fb-cover img { width:230px; max-width:38vw; height:auto; display:block;
     border-radius:2px; filter:drop-shadow(0 12px 22px rgba(0,0,0,.4)); transition:transform .25s ease; }
@@ -71,7 +74,27 @@
 
 <main class="books-main">
 
-  <!-- FEATURED: the one book Bob actually published — holds prominence -->
+  <div class="books-intro">
+    <p>Bob&rsquo;s books &mdash; the one he published, those edited toward a first real publication, and the one he was finishing on his own. Each is presented in full, photographed page by page.</p>
+  </div>
+
+  <!-- 1 — A Picture of Dorian America -->
+  <section class="featured-book">
+    <a class="fb-cover" href="../chapbooks/dorian-america/book.html" aria-label="Open A Picture of Dorian America">
+      <img src="../assets/book/cover-front.jpg" alt="A Picture of Dorian America &mdash; leather-bound book">
+    </a>
+    <div class="fb-body">
+      <span class="pub-tag">In preparation &middot; edited</span>
+      <h2 class="fb-title">A Picture of Dorian America</h2>
+      <p class="fb-meta">Bob Randolph &middot; edited by Mark Wotton with Harold Murphree &middot; Randolph House Press</p>
+      <p><em>A Picture of Dorian America</em> grew out of a two-year collaboration (2008&ndash;2009) between Bob and Mark Wotton, with their mutual friend Harold Murphree, who went through thousands of Bob's documentary photographs to choose the images. The book was meant to represent Bob's best work, and to Bob &ldquo;best&rdquo; meant the fiercely raw political expos&eacute;s of dirty wars and capitalism. The two of them worked in constant, productive tension, because the book also had to hold what Mark saw just as clearly: the beauty of Bob's prose on nature, everyday life and the universe. Weaving all of that into a book that still carried his revolutionary poetry at full strength was the feat. The book was drafted under Bob's own imprint, Randolph House Press, as a fully edited, print-ready manuscript that was never released in his lifetime.</p>
+      <p>For Harold, the book was a swan song. Bob consciously supported him in his last months, and Harold died unexpectedly. The book is dedicated to his memory.</p>
+      <p>Bob considered his poem <em>The Picture of Dorian America</em> his seminal work, and the book takes its name from it &mdash; <em>A Picture of Dorian America</em>, one picture among the many it gathers &mdash; an echo of Oscar Wilde's <em>The Picture of Dorian Gray</em>. In Wilde's novel the worldly voice at Dorian's ear is Lord Henry Wotton, and the editor who carried Bob's book forward is Mark Wotton. Mark can't vouch for any family connection, but nobody planned the echo.</p>
+      <p class="fb-cta"><a class="btn" href="../chapbooks/dorian-america/book.html">Read the book &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- 2 — I Am Writing of Hand Grenades (the one Bob published) -->
   <section class="featured-book">
     <a class="fb-cover" href="../chapbooks/i-am-writing-of-hand-grenades/read.html" aria-label="Open I Am Writing of Hand Grenades, Butterflies and Kisses">
       <img src="../assets/book/cover-hand-grenades.jpg" alt="I Am Writing of Hand Grenades, Butterflies and Kisses &mdash; Bob Randolph">
@@ -85,41 +108,34 @@
     </div>
   </section>
 
-  <!-- ASPIRING: edited collections being prepared, never released in Bob's lifetime -->
-  <section class="books-aspiring">
-    <h2>Books in preparation</h2>
-    <p class="sec-note">Volumes headed toward their first real publication &mdash; some assembled and edited from Bob&rsquo;s work, one his own unfinished self-published book &mdash; all drafted, none released in his lifetime.</p>
-    <div class="shelf">
-      <a class="shelf-book" href="../chapbooks/dorian-america/book.html" aria-label="Open A Picture of Dorian America">
-        <span class="bk-cover"><img src="../assets/book/cover-front-thumb.jpg" alt="A Picture of Dorian America &mdash; leather-bound book"></span>
-        <span class="bk-title">A Picture of Dorian America</span>
-        <span class="bk-sub">by Bob Randolph, Revolutionary Poet</span>
-      </a>
-      <a class="shelf-book" href="../chapbooks/seasons-of-love/read.html" aria-label="Open Seasons of Love">
-        <span class="bk-cover"><img src="../assets/book/seasons-of-love-thumb.jpg" alt="Seasons of Love &mdash; a draft of Bob Randolph's second book"></span>
-        <span class="bk-title">Seasons of Love</span>
-        <span class="bk-sub">by Bob Randolph &middot; a draft, never finished</span>
-      </a>
-      <a class="shelf-book" href="../chapbooks/at-my-age/book.html" aria-label="Open Unpublished work of Bob Randolph">
-        <span class="bk-cover"><img src="../assets/book/at-my-age-thumb.jpg" alt="At my Age I can say whatever I damn well please &mdash; Poet Bob Randolph"></span>
-        <span class="bk-title">Unpublished work of Bob Randolph</span>
-        <span class="bk-sub">a manuscript in progress &middot; edited by Mark Wotton</span>
-      </a>
-    </div>
-    <div class="bk-text">
-      <h3 class="bk-sec">A Picture of Dorian America</h3>
-      <p><em>A Picture of Dorian America</em> grew out of a two-year collaboration (2008&ndash;2009) between Bob and Mark Wotton, with their mutual friend Harold Murphree, who went through thousands of Bob's documentary photographs to choose the images. The book was meant to represent Bob's best work, and to Bob &ldquo;best&rdquo; meant the fiercely raw political expos&eacute;s of dirty wars and capitalism. The two of them worked in constant, productive tension, because the book also had to hold what Mark saw just as clearly: the beauty of Bob's prose on nature, everyday life and the universe. Weaving all of that into a book that still carried his revolutionary poetry at full strength was the feat. The book was drafted under Bob's own imprint, Randolph House Press, as a fully edited, print-ready manuscript that was never released in his lifetime. A print-on-demand edition, with its own ISBN so it enters library and bookstore catalogs the way a traditionally published book would, will finally give it a first real publication. That, along with the rest of his work, is what this archive exists to do.</p>
-      <p>For Harold, the book was a swan song. Bob consciously supported him in his last months, and Harold died unexpectedly. The book is dedicated to his memory.</p>
-      <p>Bob considered his poem <em>The Picture of Dorian America</em> his seminal work, and the book takes its name from it &mdash; <em>A Picture of Dorian America</em>, one picture among the many it gathers &mdash; an echo of Oscar Wilde's <em>The Picture of Dorian Gray</em>. In Wilde's novel the worldly voice at Dorian's ear is Lord Henry Wotton, and the editor who carried Bob's book forward is Mark Wotton. Mark can't vouch for any family connection, but nobody planned the echo.</p>
-
-      <h3 class="bk-sec">Seasons of Love</h3>
+  <!-- 3 — Seasons of Love (Bob's own unfinished book) -->
+  <section class="featured-book">
+    <a class="fb-cover" href="../chapbooks/seasons-of-love/read.html" aria-label="Open Seasons of Love">
+      <img src="../assets/book/cover-seasons-of-love.jpg" alt="Seasons of Love &mdash; a draft of Bob Randolph's second book">
+    </a>
+    <div class="fb-body">
+      <span class="pub-tag">Unfinished draft</span>
+      <h2 class="fb-title">Seasons of Love</h2>
+      <p class="fb-meta">Bob Randolph &middot; self-published, never finished</p>
       <p><em>Seasons of Love</em> is different from the others: a book Bob was publishing entirely on his own, without an editor, and never finished. What survives is his own working draft &mdash; a spiral-bound manuscript of love poems, typed and marked in his hand, opening on an ink drawing. It is reproduced here page by page, just as he left it, the letter of introduction and a few loose working pages aside.</p>
-
-      <h3 class="bk-sec">Unpublished Work of Bob Randolph</h3>
-      <p>This collection is a manuscript in progress &mdash; another book Mark Wotton was editing from Bob's work, still being assembled. Its cover lists <em>I AM WRITING OF HAND GRENADES, BUTTERFLIES AND KISSES</em>, <em>THOSE WHO PLAY GUITARS MUST WIN</em>, <em>YOKOHAMA RICKSHAW BOY</em>, <em>THE GREAT FIELD OF GRAVITY CALLED LOVE</em> and <em>GOD IS THE SPACE BETWEEN PLUS AND MINUS</em>, &ldquo;and other unpublished work.&rdquo; Its pages will be added as the chapbooks are catalogued.</p>
+      <p class="fb-cta"><a class="btn" href="../chapbooks/seasons-of-love/read.html">Read the book &rarr;</a></p>
     </div>
-    <p class="shelf-note">More editions will be added here as the chapbooks are catalogued.</p>
   </section>
+
+  <!-- 4 — At My Age I Can Say Whatever I Damn Well Please (manuscript in progress) -->
+  <section class="featured-book">
+    <a class="fb-cover" href="../chapbooks/at-my-age/book.html" aria-label="Open At My Age I Can Say Whatever I Damn Well Please">
+      <img src="../assets/book/at-my-age-cover.jpg" alt="At My Age I Can Say Whatever I Damn Well Please &mdash; Poet Bob Randolph">
+    </a>
+    <div class="fb-body">
+      <span class="pub-tag">Manuscript in progress</span>
+      <h2 class="fb-title">At My Age I Can Say Whatever I Damn Well Please</h2>
+      <p class="fb-meta">Selections from Bob Randolph &middot; edited by Mark Wotton</p>
+      <p>A manuscript in progress &mdash; another book Mark Wotton was editing from Bob's work, still being assembled. Its cover lists <em>I AM WRITING OF HAND GRENADES, BUTTERFLIES AND KISSES</em>, <em>THOSE WHO PLAY GUITARS MUST WIN</em>, <em>YOKOHAMA RICKSHAW BOY</em>, <em>THE GREAT FIELD OF GRAVITY CALLED LOVE</em> and <em>GOD IS THE SPACE BETWEEN PLUS AND MINUS</em>, &ldquo;and other unpublished work.&rdquo; Its pages will be added as the chapbooks are catalogued.</p>
+      <p class="fb-cta"><a class="btn" href="../chapbooks/at-my-age/book.html">Read the book &rarr;</a></p>
+    </div>
+  </section>
+
 </main>
 
 </body>
