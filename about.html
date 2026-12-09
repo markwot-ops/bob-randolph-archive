@@ -89,10 +89,10 @@
   <div class="ab-split">
     <div class="ab-photos">
       <div class="cc-stack" id="ccStack">
-        <div class="cc-stage" id="ccStage" role="button" tabindex="0" aria-pressed="false" aria-label="Bob Randolph's calling card. Activate to turn it over and read the poem on the back.">
+        <div class="cc-stage" id="ccStage" role="button" tabindex="0" aria-pressed="false" aria-label="Bob Randolph's calling card. Activate to turn it over, read the poem on the back, and hear Bob recite it.">
           <div class="cc-poem"><img src="assets/book/calling-card-back.jpg" alt="The back of the card, a poem: 'I was drawn to the shore and I saw them, Six ducks, like gray winged beads on a thread, Racing at the water's edge, like one wild necklace In the silence at dawn.'"></div>
           <div class="cc-cover"><img src="assets/book/calling-card-front.jpg" alt="Front of Bob Randolph's calling card: his photo, 'Bob Randolph, revolutionary poet,' a Berkeley address and phone, and the lines 'Capitalism is like a suicidal octopus. Strangling itself with its own tentacles. Sucking blood and juices from its own arms.'"><span class="curl" aria-hidden="true"></span></div>
-          <button type="button" class="cc-starbtn" id="ccStar" aria-controls="ccStage" aria-label="Turn Bob Randolph's calling card to read the poem on the back">
+          <button type="button" class="cc-starbtn" id="ccStar" aria-controls="ccStage" aria-label="Turn Bob Randolph's calling card to read and hear the poem on the back">
             <span class="cc-sparkle" aria-hidden="true"><span class="halo"></span><span class="spark spark-main"></span><span class="glint g1"></span><span class="glint g2"></span><span class="glint g3"></span></span>
           </button>
         </div>
@@ -218,22 +218,31 @@
     var swish = ['assets/book/swish-1.wav', 'assets/book/swish-2.wav'].map(function (s) {
       var a = new Audio(s); a.preload = 'auto'; return a;
     });
+    /* Bob reciting the poem on the back of the card */
+    var recite = new Audio('assets/book/calling-card-ducks.m4a'); recite.preload = 'auto';
     function playSwish() {
       try { var a = swish[Math.floor(Math.random() * swish.length)]; a.currentTime = 0; a.play().catch(function () {}); } catch (e) {}
     }
+    function stopRecite() { try { recite.pause(); recite.currentTime = 0; } catch (e) {} }
     function turn() {
       if (busy) return; busy = true;
       playSwish();
       if (!open) {
         stage.classList.remove('closing', 'open');
         stage.classList.add('turning');
+        /* card turns over, then Bob recites the poem on the back (called within the
+           click gesture so the browser allows playback) */
+        try { recite.currentTime = 0; recite.play().catch(function () {}); } catch (e) {}
       } else {
         stage.classList.remove('turning', 'open');
         stage.classList.add('closing');
+        stopRecite();
       }
       open = !open;
       stage.setAttribute('aria-pressed', open ? 'true' : 'false');
     }
+    /* reset once the recitation finishes so re-opening starts it cleanly */
+    recite.addEventListener('ended', function () { recite.currentTime = 0; });
     cover.addEventListener('animationend', function () {
       if (stage.classList.contains('turning')) { stage.classList.add('open'); stage.classList.remove('turning'); }
       else { stage.classList.remove('closing'); }
