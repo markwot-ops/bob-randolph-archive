@@ -13,10 +13,9 @@
   .ab-text > h2:first-child { margin-top: 0; }
   .ab-text h3.ab-sec { font-family: inherit; font-weight: normal; font-style: italic; font-size: 1.2rem; color: var(--ink); margin: 1.8rem 0 .4rem; text-align: center; border: 0; padding: 0; }
   @media (max-width: 820px) { .ab-split { grid-template-columns: 1fr; gap: 1.6rem; } .ab-text { order: -1; } .ab-photos { max-width: 420px; margin: 0 auto; } }
-  /* calling card — sits at the bottom of the left column, in line with the end of the text;
+  /* calling card — sits at the TOP of the left photo column, above the photographs;
      turns like a chapbook page (with the same swish audio) to reveal the poem on the back. */
-  .ab-photos { position: relative; }
-  .cc-stack { position: absolute; left: 0; right: 0; top: 0; }
+  .cc-stack { position: static; }
   /* same sparkle effect as the star on the home page, sized up for the card corner */
   .cc-starbtn { position: absolute; top: 4px; right: 4px; z-index: 5; width: 2.1em; height: 2.1em;
     font-size: 1.15rem; border: 0; padding: 0; cursor: pointer; background: none; line-height: 0; border-radius: 50%; }
@@ -89,10 +88,6 @@
 <main class="ab-main">
   <div class="ab-split">
     <div class="ab-photos">
-      <img src="assets/img/photography/bob-photo-16.jpg" alt="Bob Randolph kneeling among a group of children" loading="lazy">
-      <img src="assets/img/photography/bob-photo-34.jpg" alt="Bob Randolph reading from a paper at a podium" loading="lazy">
-      <img src="assets/img/photography/bob-photo-23.jpg" alt="Bob Randolph smiling at his desk beside a typewriter" loading="lazy">
-      <img src="assets/img/photography/sproul-plaza.jpg" alt="Bob Randolph speaking into a microphone at an outdoor rally, papers in hand" loading="lazy">
       <div class="cc-stack" id="ccStack">
         <div class="cc-stage" id="ccStage" role="button" tabindex="0" aria-pressed="false" aria-label="Bob Randolph's calling card. Activate to turn it over and read the poem on the back.">
           <div class="cc-poem"><img src="assets/book/calling-card-back.jpg" alt="The back of the card, a poem: 'I was drawn to the shore and I saw them, Six ducks, like gray winged beads on a thread, Racing at the water's edge, like one wild necklace In the silence at dawn.'"></div>
@@ -102,6 +97,10 @@
           </button>
         </div>
       </div>
+      <img src="assets/img/photography/bob-photo-16.jpg" alt="Bob Randolph kneeling among a group of children" loading="lazy">
+      <img src="assets/img/photography/bob-photo-34.jpg" alt="Bob Randolph reading from a paper at a podium" loading="lazy">
+      <img src="assets/img/photography/bob-photo-23.jpg" alt="Bob Randolph smiling at his desk beside a typewriter" loading="lazy">
+      <img src="assets/img/photography/sproul-plaza.jpg" alt="Bob Randolph speaking into a microphone at an outdoor rally, papers in hand" loading="lazy">
     </div>
     <div class="ab-text">
   <h2>About Bob</h2>
@@ -215,21 +214,6 @@
   (function () {
     var stage = document.getElementById('ccStage'), star = document.getElementById('ccStar');
     if (!stage) return;
-    // center the card vertically on the "About this archive" section in the right column
-    var stack = document.getElementById('ccStack'), sec = document.getElementById('ccSec'),
-        secEnd = document.querySelector('.placeholder-block'), photos = document.querySelector('.ab-photos');
-    function place() {
-      if (!stack || !sec || !secEnd || !photos) return;
-      if (window.matchMedia('(max-width: 820px)').matches) { stack.style.top = ''; return; }
-      var pTop = photos.getBoundingClientRect().top;
-      var secMid = (sec.getBoundingClientRect().top + secEnd.getBoundingClientRect().bottom) / 2;
-      var top = Math.round(secMid - pTop - stack.getBoundingClientRect().height / 2);
-      stack.style.top = Math.max(0, top) + 'px';
-    }
-    place();
-    window.addEventListener('resize', place);
-    window.addEventListener('load', place);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     var cover = stage.querySelector('.cc-cover'), open = false, busy = false;
     var swish = ['assets/book/swish-1.wav', 'assets/book/swish-2.wav'].map(function (s) {
       var a = new Audio(s); a.preload = 'auto'; return a;
