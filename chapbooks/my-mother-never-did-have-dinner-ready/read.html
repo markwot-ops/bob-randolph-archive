@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Mother Never Did Have Dinner Ready on Time \u2014 Bob Randolph</title>
+<title>My Mother Never Did Have Dinner Ready on Time &mdash; Bob Randolph</title>
 <link rel="stylesheet" href="../../assets/book/reader.css">
 </head>
 <body>
@@ -13,19 +13,20 @@
 <script>
 BookReader({
   root: document.getElementById('book'),
-  layout: BookLayouts.flat,
+  layout: BookLayouts.flat,                /* plain chapbook: pages exactly as photographed */
   flat: true,
-  spine: false,
-  sounds: ['swish-1.wav','swish-2.wav'],
+  spine: false,                            /* spiral-bound: the spiral is in the photographs */
+  sounds: ['swish-1.wav','swish-2.wav'],   /* page-turn swish */
   base: '../../assets/book/',
-  front: 'cover-my-mother.jpg',                        /* cover photograph; interior pages to be added */
-  page: function(n){ return 'pages/p' + ('00' + n).slice(-3) + '.jpg'; },
-  total: -1,                              /* cover only for now: no interior pages yet */
-  leftStart: 0,
+  front: 'cover-my-mother.jpg',            /* cover photograph */
+  sheet: function(k){ return 'sheets/s' + ('00' + k).slice(-3) + '.jpg'; },   /* two facing pages per image */
+  total: 76,                               /* 38 photographed spreads */
+  leftStart: 1,
+  jump: [["I remember father", 1], ["An old jacket", 2], ["You may still get a piss hard-on", 3], ["As we get older", 3], ["Everybody's hair", 4], ["The noble mold", 4], ["His last days", 5], ["So you have your grandchildren", 7], ["Today I am feeling older", 9], ["My words are frozen", 9], ["François Villon says it's time for me to write a will", 10], ["Some part of death is already in place", 13], ["The vegetable patch", 14], ["A sister of the Pleiades", 15], ["Bo Bogardus", 16], ["Eleanor Caroline Hughes", 17], ["When it looks like I am really dying", 18], ["When I am an old man", 18], ["Mario Ruoppolo", 19], ["Wild or wise", 21], ["Letting them go...", 21], ["It's just a question of time", 22], ["Max", 22], ["The sea of my words", 23], ["When I am gone", 23], ["Surrounded by the young", 26], ["Advice to those growing older", 27], ["Marti", 28], ["Bubbles", 29], ["You touched me a 2nd time....", 30], ["Bastille Day", 31], ["A solar eclipse", 32], ["Lost in the paper work", 33], ["The road to Damascus", 33], ["Patricia", 34], ["6 inches at the airport", 35], ["Poetry bureaucrats", 36], ["Books in a thrift store", 36], ["That's why the men of power don't want you to know much", 37], ["Bobbie Loves Jeanie", 38]],
   homeHref: '../../index.html',
   backHref: '../index.html',
   backLabel: 'Chapbooks',
-  noArrows: true
+  noArrows: true                           /* pages turn by clicking the page */
 });
 </script>
 </body>
