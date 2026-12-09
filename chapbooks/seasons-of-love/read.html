@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seasons of Love &mdash; Bob Randolph</title>
+<link rel="stylesheet" href="../../assets/book/reader.css">
+</head>
+<body>
+<div id="book"></div>
+<script src="../../assets/book/layouts.js"></script>
+<script src="../../assets/book/reader.js"></script>
+<script>
+BookReader({
+  root: document.getElementById('book'),
+  layout: BookLayouts.flat,                /* bound like Hand Grenades: pages exactly as photographed */
+  flat: true,
+  spine: false,
+  sounds: ['swish-1.wav','swish-2.wav'],   /* page-turn swish */
+  base: '../../assets/book/',
+  front: 'cover-seasons-of-love.jpg',      /* cover */
+  back: 'seasons-of-love-back.jpg',        /* back cover */
+  sheet: function(k){ return 'sheets/s' + ('00' + k).slice(-3) + '.jpg'; },   /* two facing pages per image */
+  total: 246,                              /* 123 photographed spreads; opens on a note + the ink drawing */
+  leftStart: 1,
+  homeHref: '../../index.html',
+  backHref: '../../books/index.html',
+  backLabel: 'Books',
+  noArrows: true                           /* pages turn by clicking the page */
+});
+</script>
+</body>
+</html>
