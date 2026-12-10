@@ -19,8 +19,9 @@ BookReader({
   sounds: ['swish-1.wav','swish-2.wav'],
   base: '../../assets/book/',
   front: 'at-my-age-cover.jpg',
+  back: 'at-my-age-back.jpg',           /* plain back cover */
   sheet: function(k){ return 'sheets/s' + ('00' + k).slice(-3) + '.jpg'; },
-  total: 242,
+  total: 244,                              /* last spread s121 = blank end page */
   leftStart: 1,
   jump: [
     ["The best mommies", 1],
