@@ -13,13 +13,13 @@
 <script>
 BookReader({
   root: document.getElementById('book'),
-  download: 'A-Picture-of-Dorian-America.pdf?v=1222p',
+  download: 'A-Picture-of-Dorian-America.pdf?v=1222t',
   downloadLabel: 'Free download (92 MB)',
   barLow: true,
   zoom: true,                             /* mouse scroll enlarges a page */
   zoomPage: function(n){
     var f = (n === 2) ? 4 : (n === 3) ? 3 : n + 2;
-    return 'hi/p' + ('00' + f).slice(-3) + '.jpg?v=1222p';
+    return 'hi/p' + ('00' + f).slice(-3) + '.jpg?v=1222t';
   },
   layout: BookLayouts.landscape,          /* landscape open-book frame (pages are 11 x 8.5) */
   base: '../../assets/book/',
@@ -30,7 +30,7 @@ BookReader({
      the old grey inside cover and its blank pages are skipped, so every later page is shifted by two files */
   page: function(n){
     var f = (n === 2) ? 4 : (n === 3) ? 3 : n + 2;
-    return 'pages/p' + ('00' + f).slice(-3) + '.jpg' + ([3,4,7,8,9].indexOf(f) > -1 ? '?v=1222p' : '');
+    return 'pages/p' + ('00' + f).slice(-3) + '.jpg' + ([3,4,7,8,9].indexOf(f) > -1 ? '?v=1222t' : '');
   },
   total: 195,                             /* last page = blank paper (file p197) */
   leftStart: 2,                           /* first spread = pp. 2-3 */
