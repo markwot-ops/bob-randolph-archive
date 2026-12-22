@@ -16,13 +16,13 @@ BookReader({
   layout: BookLayouts.landscape,          /* landscape open-book frame (pages are 11 x 8.5) */
   base: '../../assets/book/',
   sounds: ['swish-1.wav','swish-2.wav'],  /* page-turn swish */
-  front: 'cover-front.jpg',               /* closed leather cover, spine left */
-  back: 'cover-back.jpg',                 /* closed leather back cover, spine right */
+  front: 'cover-front.jpg?v=1222',               /* closed leather cover, spine left */
+  back: 'cover-back.jpg?v=1222',                 /* closed leather back cover, spine right */
   /* first spread = 'First Edition' page | the girl and 'The end of the world?' page, both on paper;
      the old grey inside cover and its blank pages are skipped, so every later page is shifted by two files */
   page: function(n){
     var f = (n === 2) ? 4 : (n === 3) ? 3 : n + 2;
-    return 'pages/p' + ('00' + f).slice(-3) + '.jpg';
+    return 'pages/p' + ('00' + f).slice(-3) + '.jpg' + (f === 4 ? '?v=1222' : '');
   },
   total: 195,                             /* last page = blank paper (file p197) */
   leftStart: 2,                           /* first spread = pp. 2-3 */
