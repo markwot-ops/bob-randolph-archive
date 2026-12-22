@@ -13,6 +13,8 @@ window.BookReader=function(cfg){
   bar.innerHTML=(cfg.homeHref?'<a href="'+cfg.homeHref+'">Home</a>':'')+
     (cfg.backHref?'<a href="'+cfg.backHref+'">&larr; '+(cfg.backLabel||'Back')+'</a>':'')+
     '<span class="br-sp"></span>'+
+    (cfg.download?'<a class="br-btn" href="'+cfg.download+'" download>&#11015; Free download</a>':'')+
+    (cfg.zoom?'<button class="br-btn" data-a="zoom">&#128269; Enlarge</button>':'')+
     (cfg.jump?'<select class="br-jump" aria-label="Jump to poem"><option value="">Jump to poem\u2026</option>'+cfg.jump.map(function(j){return '<option value="'+j[1]+'">'+String(j[0]).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>';}).join('')+'</select>':'')+
     (cfg.noArrows?(cfg.fastNav?'<button class="br-btn" data-a="first" aria-label="Front of the book" title="Front of the book">|&lsaquo;</button>'+
     '<button class="br-btn" data-a="back10" aria-label="Back 10 spreads" title="Back 10 spreads (20 pages)">&laquo;</button>'+
@@ -132,7 +134,31 @@ window.BookReader=function(cfg){
   /* click a page to turn it: right page = forward, left page = back (phones: left third = back, rest = forward) */
   SL.s.onclick=function(e){if(single){var r=SL.s.getBoundingClientRect();e.clientX-r.left<r.width*0.3?api.prev():api.next();}else api.prev();};
   SR.s.onclick=function(e){if(single){var r=SR.s.getBoundingClientRect();e.clientX-r.left<r.width*0.3?api.prev():api.next();}else api.next();};
+  /* enlarge: one page at a time over the book, with - / + sizing and scrolling (cfg.zoom) */
+  var zoomOpen=false,zBtn=bar.querySelector('[data-a=zoom]');
+  if(zBtn){
+    var z=el('div','br-zoom'),zb=el('div','br-bar'),zs=el('div','br-zscroll'),zi=el('img'),zn=1,zs0=1;
+    zb.innerHTML='<button class="br-btn" data-z="prev" aria-label="Previous page">&lsaquo;</button><button class="br-btn" data-z="next" aria-label="Next page">&rsaquo;</button><span class="br-sp"></span><button class="br-btn" data-z="out" aria-label="Smaller">&minus;</button><button class="br-btn" data-z="in" aria-label="Larger">+</button><button class="br-btn" data-z="close">Close</button>';
+    zs.appendChild(zi);z.appendChild(zb);z.appendChild(zs);root.appendChild(z);
+    var first=Math.max(1,leftStart),size=function(){zi.style.width=(zs0*100)+'%';},
+        put=function(n){zn=Math.max(first,Math.min(total,n));zi.src=url(zn);zi.alt='Page '+zn;zs.scrollTop=0;centre();},
+        centre=function(){zs.scrollLeft=(zs.scrollWidth-zs.clientWidth)/2;},
+        shut=function(){zoomOpen=false;z.classList.remove('br-on');
+          var v=off+Math.floor((zn-leftStart)/2);half=(zn-leftStart)%2?'r':'l';
+          busy=false;show(v,true);};
+    zBtn.onclick=function(){
+      var s=isClosed(cur)?null:spreadOf(cur);
+      put(s?((single&&half==='r'&&s[1])?s[1]:(s[0]||s[1])):first);
+      zs0=window.innerWidth<600?1.25:1;size();zoomOpen=true;z.classList.add('br-on');centre();};
+    zi.onload=centre;
+    zb.onclick=function(e){var a=e.target.getAttribute('data-z');
+      if(a==='prev')put(zn-1);else if(a==='next')put(zn+1);else if(a==='close')shut();
+      else if(a==='in'){zs0=Math.min(3,zs0+0.25);size();centre();}else if(a==='out'){zs0=Math.max(0.5,zs0-0.25);size();centre();}};
+    document.addEventListener('keydown',function(e){if(!zoomOpen)return;
+      if(e.key==='Escape')shut();else if(e.key==='ArrowRight')put(zn+1);else if(e.key==='ArrowLeft')put(zn-1);});
+  }
   document.addEventListener('keydown',function(e){
+    if(zoomOpen)return;
     if(e.key==='ArrowRight'||e.key==='PageDown')api.next();else if(e.key==='ArrowLeft'||e.key==='PageUp')api.prev();
     else if(e.key==='Home')jumpTo(0);else if(e.key==='End')jumpTo(nViews-1);});
   var tx=null;stage.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
