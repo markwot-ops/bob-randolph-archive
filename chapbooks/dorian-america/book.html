@@ -4,17 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A Picture of Dorian America — the book</title>
-<link rel="stylesheet" href="../../assets/book/reader.css?v=1222x">
+<link rel="stylesheet" href="../../assets/book/reader.css?v=1222p">
 </head>
 <body>
 <div id="book"></div>
 <script src="../../assets/book/layouts.js"></script>
-<script src="../../assets/book/reader.js?v=1222x"></script>
+<script src="../../assets/book/reader.js?v=1222p"></script>
 <script>
 BookReader({
   root: document.getElementById('book'),
-  download: 'A-Picture-of-Dorian-America.pdf',
-  zoom: true,                             /* Enlarge button */
+  download: 'A-Picture-of-Dorian-America.pdf?v=1222p',
+  downloadLabel: 'Free download (92 MB)',
+  barLow: true,
+  zoom: true,                             /* mouse scroll enlarges a page */
+  zoomPage: function(n){
+    var f = (n === 2) ? 4 : (n === 3) ? 3 : n + 2;
+    return 'hi/p' + ('00' + f).slice(-3) + '.jpg?v=1222p';
+  },
   layout: BookLayouts.landscape,          /* landscape open-book frame (pages are 11 x 8.5) */
   base: '../../assets/book/',
   sounds: ['swish-1.wav','swish-2.wav'],  /* page-turn swish */
@@ -24,7 +30,7 @@ BookReader({
      the old grey inside cover and its blank pages are skipped, so every later page is shifted by two files */
   page: function(n){
     var f = (n === 2) ? 4 : (n === 3) ? 3 : n + 2;
-    return 'pages/p' + ('00' + f).slice(-3) + '.jpg' + (f === 4 ? '?v=1222' : '');
+    return 'pages/p' + ('00' + f).slice(-3) + '.jpg' + ([3,4,7,8,9].indexOf(f) > -1 ? '?v=1222p' : '');
   },
   total: 195,                             /* last page = blank paper (file p197) */
   leftStart: 2,                           /* first spread = pp. 2-3 */

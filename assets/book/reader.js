@@ -13,8 +13,7 @@ window.BookReader=function(cfg){
   bar.innerHTML=(cfg.homeHref?'<a href="'+cfg.homeHref+'">Home</a>':'')+
     (cfg.backHref?'<a href="'+cfg.backHref+'">&larr; '+(cfg.backLabel||'Back')+'</a>':'')+
     '<span class="br-sp"></span>'+
-    (cfg.download?'<a class="br-btn" href="'+cfg.download+'" download>&#11015; Free download</a>':'')+
-    (cfg.zoom?'<button class="br-btn" data-a="zoom">&#128269; Enlarge</button>':'')+
+    (cfg.download?'<a class="br-btn" href="'+cfg.download+'" download>&#11015; '+(cfg.downloadLabel||'Free download')+'</a>':'')+
     (cfg.jump?'<select class="br-jump" aria-label="Jump to poem"><option value="">Jump to poem\u2026</option>'+cfg.jump.map(function(j){return '<option value="'+j[1]+'">'+String(j[0]).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>';}).join('')+'</select>':'')+
     (cfg.noArrows?(cfg.fastNav?'<button class="br-btn" data-a="first" aria-label="Front of the book" title="Front of the book">|&lsaquo;</button>'+
     '<button class="br-btn" data-a="back10" aria-label="Back 10 spreads" title="Back 10 spreads (20 pages)">&laquo;</button>'+
@@ -134,26 +133,38 @@ window.BookReader=function(cfg){
   /* click a page to turn it: right page = forward, left page = back (phones: left third = back, rest = forward) */
   SL.s.onclick=function(e){if(single){var r=SL.s.getBoundingClientRect();e.clientX-r.left<r.width*0.3?api.prev():api.next();}else api.prev();};
   SR.s.onclick=function(e){if(single){var r=SR.s.getBoundingClientRect();e.clientX-r.left<r.width*0.3?api.prev():api.next();}else api.next();};
-  /* enlarge: one page at a time over the book, with - / + sizing and scrolling (cfg.zoom) */
-  var zoomOpen=false,zBtn=bar.querySelector('[data-a=zoom]');
-  if(zBtn){
-    var z=el('div','br-zoom'),zb=el('div','br-bar'),zs=el('div','br-zscroll'),zi=el('img'),zn=1,zs0=1;
-    zb.innerHTML='<button class="br-btn" data-z="prev" aria-label="Previous page">&lsaquo;</button><button class="br-btn" data-z="next" aria-label="Next page">&rsaquo;</button><span class="br-sp"></span><button class="br-btn" data-z="out" aria-label="Smaller">&minus;</button><button class="br-btn" data-z="in" aria-label="Larger">+</button><button class="br-btn" data-z="close">Close</button>';
-    zs.appendChild(zi);z.appendChild(zb);z.appendChild(zs);root.appendChild(z);
-    var first=Math.max(1,leftStart),size=function(){zi.style.width=(zs0*100)+'%';},
-        put=function(n){zn=Math.max(first,Math.min(total,n));zi.src=url(zn);zi.alt='Page '+zn;zs.scrollTop=0;centre();},
-        centre=function(){zs.scrollLeft=(zs.scrollWidth-zs.clientWidth)/2;},
-        shut=function(){zoomOpen=false;z.classList.remove('br-on');
-          var v=off+Math.floor((zn-leftStart)/2);half=(zn-leftStart)%2?'r':'l';
-          busy=false;show(v,true);};
-    zBtn.onclick=function(){
-      var s=isClosed(cur)?null:spreadOf(cur);
-      put(s?((single&&half==='r'&&s[1])?s[1]:(s[0]||s[1])):first);
-      zs0=window.innerWidth<600?1.25:1;size();zoomOpen=true;z.classList.add('br-on');centre();};
-    zi.onload=centre;
-    zb.onclick=function(e){var a=e.target.getAttribute('data-z');
-      if(a==='prev')put(zn-1);else if(a==='next')put(zn+1);else if(a==='close')shut();
-      else if(a==='in'){zs0=Math.min(3,zs0+0.25);size();centre();}else if(a==='out'){zs0=Math.max(0.5,zs0-0.25);size();centre();}};
+  /* scroll to enlarge (cfg.zoom): wheel up over a page opens it large, the mouse moves around it,
+     wheel back down / click / Esc returns to the book. Touch screens use the normal two-finger pinch. */
+  var zoomOpen=false;
+  if(cfg.zoom){
+    var z=el('div','br-zoom'),zi=el('img'),hint=el('div','br-zhint','Scroll to resize \u00b7 move to look around \u00b7 click to close'),
+        zn=1,zk=1,mx=0.5,my=0,shutAt=0,first=Math.max(1,leftStart),zurl=cfg.zoomPage||url;
+    z.appendChild(zi);z.appendChild(hint);root.appendChild(z);
+    var pan=function(){var w=z.clientWidth,h=z.clientHeight,iw=zi.offsetWidth,ih=zi.offsetHeight;
+          function at(v,size,box,f){return size<=box?(box-size)/2:-(size-box)*Math.max(0,Math.min(1,(f-0.1)/0.8));}
+          zi.style.left=at(0,iw,w,mx)+'px';zi.style.top=at(0,ih,h,my)+'px';},
+        size=function(){zi.style.width=(z.clientWidth*zk)+'px';pan();},
+        put=function(n){zn=Math.max(first,Math.min(total,n));zi.src=zurl(zn);zi.alt='Page '+zn;},
+        shut=function(){if(!zoomOpen)return;zoomOpen=false;shutAt=Date.now();z.classList.remove('br-on');
+          half=(zn-leftStart)%2?'r':'l';busy=false;show(off+Math.floor((zn-leftStart)/2),true);},
+        point=function(e){mx=e.clientX/window.innerWidth;my=e.clientY/window.innerHeight;};
+    zi.onload=pan;
+    stage.addEventListener('wheel',function(e){
+      e.preventDefault();
+      if(e.deltaY>=0||isClosed(cur)||busy||Date.now()-shutAt<600)return;
+      var s=spreadOf(cur),box=view.getBoundingClientRect(),right=single?half==='r':e.clientX>box.left+box.width/2,
+          n=right?(s[1]||s[0]):(s[0]||s[1]);
+      point(e);put(n);zk=1;zoomOpen=true;z.classList.add('br-on');size();
+    },{passive:false});
+    z.addEventListener('wheel',function(e){
+      e.preventDefault();
+      var d=e.deltaY*(e.deltaMode===1?20:1);
+      if(d>0&&zk<=0.8){shut();return;}
+      point(e);zk=Math.max(0.8,Math.min(2.5,zk*Math.exp(-Math.max(-120,Math.min(120,d))*0.0025)));size();
+    },{passive:false});
+    z.addEventListener('mousemove',function(e){point(e);pan();});
+    z.addEventListener('click',shut);
+    window.addEventListener('resize',function(){if(zoomOpen)size();});
     document.addEventListener('keydown',function(e){if(!zoomOpen)return;
       if(e.key==='Escape')shut();else if(e.key==='ArrowRight')put(zn+1);else if(e.key==='ArrowLeft')put(zn-1);});
   }
@@ -161,7 +172,8 @@ window.BookReader=function(cfg){
     if(zoomOpen)return;
     if(e.key==='ArrowRight'||e.key==='PageDown')api.next();else if(e.key==='ArrowLeft'||e.key==='PageUp')api.prev();
     else if(e.key==='Home')jumpTo(0);else if(e.key==='End')jumpTo(nViews-1);});
-  var tx=null;stage.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+  var tx=null;stage.addEventListener('touchstart',function(e){var pinched=window.visualViewport&&window.visualViewport.scale>1.05;
+    tx=(e.touches.length>1||pinched)?null:e.touches[0].clientX;},{passive:true});
   stage.addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;
     if(Math.abs(dx)>50){dx<0?api.next():api.prev();}},{passive:true});
   window.addEventListener('resize',function(){var was=single;layoutMode();if(was!==single&&!isClosed(cur)){half='l';renderSpread(cur);}});
@@ -169,6 +181,15 @@ window.BookReader=function(cfg){
   var h=parseInt((location.hash||'').replace('#',''),10);
   cur=isNaN(h)?0:Math.max(0,Math.min(nViews-1,h));
   if(!isClosed(cur))renderSpread(cur);state(cur);
+  /* cfg.barLow: the toolbar sits just above the book instead of at the top of the window */
+  if(cfg.barLow){
+    root.classList.add('br-low');stage.appendChild(bar);
+    var seat=function(){bar.style.width=view.offsetWidth+'px';bar.style.left=view.offsetLeft+'px';
+      var top=Math.max(0,view.offsetTop-bar.offsetHeight-2);bar.style.top=top+'px';
+      if(closed)closed.style.top=Math.max(0,top+bar.offsetHeight-0.07*(stage.clientHeight-top))+'px';};
+    if(window.ResizeObserver){var ro=new ResizeObserver(seat);ro.observe(view);ro.observe(stage);ro.observe(bar);}
+    window.addEventListener('resize',seat);seat();
+  }
   api.show=show;api.view=function(){return cur;};
   return api;
 };

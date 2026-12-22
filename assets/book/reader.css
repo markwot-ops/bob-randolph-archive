@@ -80,8 +80,13 @@ html,body{height:100%;margin:0;background:#0f0d0b;overflow:hidden;}
 .br-staple{position:absolute;left:50%;width:1.7%;height:.4%;min-height:3px;transform:translateX(-50%);background:#b9b5ac;box-shadow:0 1px 2px rgba(0,0,0,.5);z-index:7;border-radius:1px;pointer-events:none;}
 .br-single .br-spine,.br-single .br-staple{display:none;}
 
-/* enlarge view */
-.br-zoom{position:fixed;inset:0;z-index:50;background:#0f0d0b;display:none;flex-direction:column;}
-.br-zoom.br-on{display:flex;}
-.br-zscroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;}
-.br-zscroll img{display:block;margin:0 auto;height:auto;max-width:none;background:#fff;}
+/* scroll-to-enlarge */
+.br-zoom{position:fixed;inset:0;z-index:50;background:#0f0d0b;display:none;overflow:hidden;cursor:zoom-out;}
+.br-zoom.br-on{display:block;}
+.br-zoom img{position:absolute;height:auto;max-width:none;background:#fff;}
+.br-zhint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;padding:.3em .8em;border-radius:5px;background:rgba(0,0,0,.7);font-size:.8rem;pointer-events:none;}
+@media (hover:none){.br-zhint{display:none;}}
+/* toolbar seated just above the book */
+.br-low .br-stage{padding-top:52px;}
+.br-low .br-closed{top:52px;}
+.br-low .br-bar{position:absolute;background:transparent;box-sizing:border-box;padding:.3rem 1.5%;}
