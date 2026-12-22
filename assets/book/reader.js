@@ -128,7 +128,7 @@ window.BookReader=function(cfg){
   function jumpTo(v){busy=false;half='l';show(v,true);}
   bFirst.onclick=function(){jumpTo(0);};bLast.onclick=function(){jumpTo(nViews-1);};
   bBack10.onclick=function(){jumpTo(Math.max(0,cur-10));};bFwd10.onclick=function(){jumpTo(Math.min(nViews-1,cur+10));};
-  if(jumpSel)jumpSel.onchange=function(){var v=parseInt(this.value,10);this.value='';if(!isNaN(v)){busy=false;show(v,true);}};
+  if(jumpSel)jumpSel.onchange=function(){var v=parseInt(this.value,10),h=/r$/.test(this.value)?'r':'l';this.value='';if(!isNaN(v)){busy=false;half=h;show(v,true);}};
   if(closed)closed.onclick=function(){show(cur===0?1:cur-1);};
   /* click a page to turn it: right page = forward, left page = back (phones: left third = back, rest = forward) */
   SL.s.onclick=function(e){if(single){var r=SL.s.getBoundingClientRect();e.clientX-r.left<r.width*0.3?api.prev():api.next();}else api.prev();};
