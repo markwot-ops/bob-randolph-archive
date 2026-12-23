@@ -140,6 +140,9 @@ window.BookReader=function(cfg){
     var z=el('div','br-zoom'),zi=el('img'),hint=el('div','br-zhint','Scroll to resize \u00b7 move to look around \u00b7 click to close'),
         zn=1,lv=0,pw=0,mx=0.5,my=0.5,first=Math.max(1,leftStart),zurl=cfg.zoomPage||url,last=0,stepAt=0,lastD=0;
     z.appendChild(zi);z.appendChild(hint);root.appendChild(z);
+    /* the same directions under the open book; there a click turns the page */
+    stage.appendChild(el('div','br-zhint br-phint','Scroll to resize \u00b7 move to look around \u00b7 click a page to turn'));
+    root.classList.add('br-hinted');
     var pan=function(){var w=z.clientWidth,h=z.clientHeight,iw=parseFloat(zi.style.width),ih=iw/lay.pageAspect;
           function at(size,box,f){return size<=box?(box-size)/2:-(size-box)*Math.max(0,Math.min(1,(f-0.1)/0.8));}
           zi.style.left=at(iw,w,mx)+'px';zi.style.top=at(ih,h,my)+'px';},

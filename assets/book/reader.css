@@ -85,7 +85,11 @@ html,body{height:100%;margin:0;background:#0f0d0b;overflow:hidden;}
 .br-zoom.br-on{display:block;}
 .br-zoom img{transition:width .25s ease,left .25s ease,top .25s ease;box-shadow:0 12px 40px rgba(0,0,0,.6);position:absolute;height:auto;max-width:none;background:#fff;}
 .br-zhint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;padding:.3em .8em;border-radius:5px;background:rgba(0,0,0,.7);font-size:.8rem;pointer-events:none;}
-@media (hover:none){.br-zhint{display:none;}}
+.br-phint{display:none;}
+.br-hinted.br-st-open .br-phint{display:block;}
+.br-hinted .br-stage{padding-bottom:34px;}
+.br-hinted .br-view{width:min(100%,calc((100vh - 96px - 2.4vmin) * var(--asp)));}
+@media (hover:none){.br-zhint,.br-hinted.br-st-open .br-phint{display:none;}.br-hinted .br-stage{padding-bottom:1.2vmin;}.br-hinted .br-view{width:min(100%,calc((100vh - 62px - 2.4vmin) * var(--asp)));}}
 /* toolbar seated just above the book */
 .br-low .br-stage{padding-top:52px;}
 .br-low .br-closed{top:52px;}
